@@ -1,9 +1,14 @@
 #EXTM3U
-#EXTINF:-1 group-title="Giờ Vàng TV",[22:30 29/11] Georgia vs Portugal [ Chưa rõ BLV ]
+#EXTINF:-1 group-title="Giờ Vàng TV",[22:30 29/11] Georgia vs Portugal [ mickey ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795934787_hd/1795934787_hd@720p.m3u8
+#EXTINF:-1 group-title="Giờ Vàng TV",[23:00 29/11] Saudi Arabia vs South Korea [ blv-nem ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.baby/
+#EXTHTTP:{"origin":"https://giovang.baby"}
+https://pzhgifbkllliv.vcdn.cloud/1795956944_hd/1795956944_hd@720p.m3u8
 #EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Trận bóng đá [ Chồn ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
@@ -19,11 +24,11 @@ https://pzhgifbkllliv.vcdn.cloud/1795934203_hd/1795934203_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795843493_hd/1795843493_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Toulouse vs Stade Rennais Fc [ Riko ]
+#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Toulouse vs Stade Rennais Fc [ Tèo ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
-https://pzhgifbkllliv.vcdn.cloud/1795842561_hd/1795842561_hd@720p.m3u8
+https://pzhgifbkllliv.vcdn.cloud/1795965263_hd/1795965263_hd@720p.m3u8
 #EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Arsenal vs City [ Ben ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
