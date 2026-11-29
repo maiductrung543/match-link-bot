@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   run-bot:
@@ -30,8 +30,20 @@ jobs:
       - name: Run bot
         env:
           TARGET_URL: 'https://giovang.baby'
-          MAX_SUBPAGES: '5'
+          MAX_CLICKS: '6'
         run: node bot.js
+
+      - name: Commit and push matches.m3u to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add matches.m3u
+          if ! git diff --staged --quiet; then
+            git commit -m "Update matches.m3u"
+            git push
+          else
+            echo "matches.m3u không có thay đổi mới."
+          fi
 
       - name: Upload result artifacts
         uses: actions/upload-artifact@v4
