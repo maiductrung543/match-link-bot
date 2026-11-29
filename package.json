@@ -1,0 +1,11 @@
+{
+  "name": "match-link-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
