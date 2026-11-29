@@ -101,6 +101,31 @@ function cleanLabel(text = '') {
     .trim();
 }
 
+function cleanTeamName(name = '') {
+  return cleanLabel(name)
+    .replace(/\?/g, '')
+    .replace(/\b(soi kèo|cược ngay|live|hot)\b/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractCasterName(item) {
+  const candidates = [
+    item?.caster?.name,
+    item?.caster?.nickname,
+    item?.blv?.name,
+    item?.commentator?.name,
+    item?.blv,
+    item?.caster_name,
+    item?.commentator,
+  ];
+  for (const c of candidates) {
+    const cleaned = cleanLabel(typeof c === 'string' ? c : c?.title || '');
+    if (cleaned) return cleaned;
+  }
+  return 'Chưa rõ BLV';
+}
+
 function isFootballMatchItem(item) {
   const rawType = normalizeText(item?.type || '');
   if (rawType) {
@@ -119,7 +144,7 @@ function isLiveMatchItem(item) {
   return item?.is_live === true || String(item?.status_code || '').toUpperCase() === 'LIVE';
 }
 
-function formatSchedulePrefix(rawDate = '', rawTime = '') {
+function formatDateTimeOrder(rawDate = '', rawTime = '') {
   let datePart = '';
   const dMatch = String(rawDate || '').match(/^(\d{1,2})[-/](\d{1,2})(?:[-/](\d{2,4}))?/);
   if (dMatch) {
@@ -132,35 +157,27 @@ function formatSchedulePrefix(rawDate = '', rawTime = '') {
     timePart = tMatch[1].padStart(5, '0');
   }
 
-  if (datePart && timePart) return `[${datePart} ${timePart}]`;
-  if (datePart) return `[${datePart}]`;
-  if (timePart) return `[${timePart}]`;
-  return '';
+  if (datePart && timePart) return `${datePart} ${timePart}`;
+  if (datePart) return datePart;
+  if (timePart) return timePart;
+  return 'Chưa rõ giờ';
 }
 
-function formatFootballMatchTitle(item) {
-  const league = cleanLabel(item?.league?.title || '');
-  const home = cleanLabel(item?.teams?.home?.name || '');
-  const away = cleanLabel(item?.teams?.away?.name || '');
-  const schedule = formatSchedulePrefix(item?.date || item?.day_month || '', item?.time || '');
-  const isLive = isLiveMatchItem(item);
-  const statusTag = isLive ? 'Đang Diễn Ra' : 'Sắp Diễn Ra';
+function buildOrderedMatchTitle(item) {
+  const dateTime = formatDateTimeOrder(item?.date || item?.day_month || '', item?.time || '');
+  const home = cleanTeamName(item?.teams?.home?.name || '');
+  const away = cleanTeamName(item?.teams?.away?.name || '');
+  const caster = extractCasterName(item);
 
-  let teamsPart = '';
+  let matchName = '';
   if (home && away) {
-    teamsPart =
+    matchName =
       normalizeText(home) === normalizeText(away) ? home : `${home} vs ${away}`;
   } else {
-    teamsPart = home || away || 'Chưa rõ hai đội';
+    matchName = home || away || cleanLabel(item?.league?.title || '') || 'Trận bóng đá';
   }
 
-  let mainName = teamsPart;
-  if (league && !normalizeText(teamsPart).includes(normalizeText(league))) {
-    mainName = `${league}: ${teamsPart}`;
-  }
-
-  const prefix = schedule ? `${schedule} ` : '';
-  return `${prefix}${mainName} (${statusTag})`.trim();
+  return `${dateTime} - ${matchName} - ${caster}`;
 }
 
 function isM3u8Url(urlStr = '') {
@@ -207,7 +224,7 @@ function buildFootballMatchList(payload, baseUrl) {
     const awaySlug = item?.teams?.away?.slug || slugify(item?.teams?.away?.name || '');
     const dm = formatDayMonthSlug(item?.date || item?.day_month || '');
     const id = String(item?.id || '').trim();
-    const title = formatFootballMatchTitle(item);
+    const title = buildOrderedMatchTitle(item);
     const isLive = isLiveMatchItem(item);
     const tabName = isLive ? 'Đang Diễn Ra' : 'Sắp Diễn Ra';
 
@@ -229,10 +246,10 @@ function buildFootballMatchList(payload, baseUrl) {
   return matches;
 }
 
-function buildM3uContent(streams, fallbackUserAgent) {
+function buildM3uContent(entries, fallbackUserAgent) {
   const lines = ['#EXTM3U'];
-  for (const item of streams) {
-    const title = cleanLabel(item.title || 'Bóng đá');
+  for (const item of entries) {
+    const title = cleanLabel(item.title || 'Chưa rõ giờ - Trận bóng đá - Chưa rõ BLV');
     const groupTitle = item.isLive ? 'Bóng đá - Đang Diễn Ra' : 'Bóng đá - Sắp Diễn Ra';
     const ua = item.headers?.['user-agent'] || fallbackUserAgent;
     const referer = item.headers?.referer;
@@ -250,7 +267,7 @@ function buildM3uContent(streams, fallbackUserAgent) {
 async function main() {
   log(
     'INFO',
-    `Bắt đầu chạy bot (quét cả tab Đang Diễn Ra và Sắp Diễn Ra). Target URL: ${TARGET_URL}`
+    `Bắt đầu chạy bot (Đang Diễn Ra + Sắp Diễn Ra, định dạng Ngày giờ - Tên trận - Tên BLV, gán tạm web link khi chưa có .m3u8). Target URL: ${TARGET_URL}`
   );
   const deviceConfig = devices['iPhone 14'] || {
     userAgent:
@@ -261,10 +278,11 @@ async function main() {
   };
 
   const apiMap = new Map();
-  const streamMap = new Map();
+  const streamByMatchId = new Map();
   const iframeSet = new Set();
   const scannedMatchesLog = [];
-  let currentMatchMeta = { title: 'Bóng đá', isLive: true, tabName: 'Đang Diễn Ra' };
+  let activeMatchId = null;
+  let activeMatchMeta = null;
   let liveJsonPayload = null;
 
   const browser = await chromium.launch({ headless: true });
@@ -273,42 +291,26 @@ async function main() {
     ignoreHTTPSErrors: true,
   });
 
-  const resolveTitle = (fallback = 'Bóng đá') => {
-    const chosen = currentMatchMeta?.title || fallback;
-    const cleaned = cleanLabel(chosen);
-    if (!cleaned || /^live$/i.test(cleaned) || /^bóng đá live$/i.test(cleaned)) {
-      return fallback;
-    }
-    return cleaned;
-  };
-
-  const recordStream = (url, headers = {}, pageUrl = '') => {
+  const recordStreamForActiveMatch = (url, headers = {}, pageUrl = '') => {
     if (!isM3u8Url(url)) return;
-    const resolvedTitle = resolveTitle('Bóng đá');
+    if (!activeMatchId || !activeMatchMeta) return;
 
-    if (!streamMap.has(url)) {
-      streamMap.set(url, {
+    const existing = streamByMatchId.get(activeMatchId);
+    if (!existing || !isM3u8Url(existing.url)) {
+      streamByMatchId.set(activeMatchId, {
+        matchId: activeMatchId,
+        title: activeMatchMeta.title,
+        isLive: activeMatchMeta.isLive,
+        tabName: activeMatchMeta.tabName,
         url,
-        title: resolvedTitle,
-        isLive: Boolean(currentMatchMeta?.isLive),
-        tabName: currentMatchMeta?.tabName || 'Đang Diễn Ra',
+        isFallbackWebLink: false,
         headers: {
           'user-agent': headers['user-agent'] || deviceConfig.userAgent,
-          referer: headers['referer'] || pageUrl || TARGET_URL,
+          referer: headers['referer'] || pageUrl || activeMatchMeta.url || TARGET_URL,
           origin: headers['origin'] || new URL(TARGET_URL).origin,
         },
       });
-      log('M3U8', `Bắt được luồng .m3u8 (${resolvedTitle}): ${url}`);
-    } else {
-      const existing = streamMap.get(url);
-      if (
-        (existing.title === 'Bóng đá' || existing.title.startsWith('LIVE')) &&
-        resolvedTitle !== 'Bóng đá'
-      ) {
-        existing.title = resolvedTitle;
-        existing.isLive = Boolean(currentMatchMeta?.isLive);
-        existing.tabName = currentMatchMeta?.tabName || existing.tabName;
-      }
+      log('M3U8', `[${activeMatchMeta.title}] Bắt được luồng .m3u8: ${url}`);
     }
   };
 
@@ -337,7 +339,7 @@ async function main() {
         }
       }
 
-      recordStream(url, headers, page.url());
+      recordStreamForActiveMatch(url, headers, page.url());
     });
 
     page.on('response', async (res) => {
@@ -347,7 +349,7 @@ async function main() {
       }
 
       const reqHeaders = res.request().headers();
-      recordStream(url, reqHeaders, page.url());
+      recordStreamForActiveMatch(url, reqHeaders, page.url());
 
       if (url.includes('live.json') && res.ok()) {
         try {
@@ -378,6 +380,19 @@ async function main() {
   const page = await context.newPage();
   attachListeners(page);
 
+  async function scrollPageGradually(targetPage) {
+    for (let step = 0; step < 5; step++) {
+      await targetPage.evaluate(() => {
+        window.scrollBy(0, Math.floor(window.innerHeight * 0.9));
+      });
+      await targetPage.waitForTimeout(700);
+    }
+    await targetPage.evaluate(() => {
+      window.scrollTo(0, 0);
+    });
+    await targetPage.waitForTimeout(500);
+  }
+
   async function interactWithPlayer(targetPage, label) {
     for (const pSel of PLAYER_SELECTORS) {
       const loc = targetPage.locator(pSel).first();
@@ -400,16 +415,15 @@ async function main() {
   }
 
   async function clickTabByLabel(targetPage, labelText) {
-    const tabLoc = targetPage
+    const exactLoc = targetPage
       .locator('button, a, div, span')
       .filter({ hasText: new RegExp(`^\\s*${labelText}\\s*$`, 'i') })
       .first();
 
-    const count = await tabLoc.count().catch(() => 0);
-    if (count > 0) {
+    if ((await exactLoc.count().catch(() => 0)) > 0) {
       log('TAB', `Đang chuyển sang tab "${labelText}"...`);
-      await tabLoc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
-      await tabLoc.click({ timeout: 4000, force: true }).catch(() => {});
+      await exactLoc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+      await exactLoc.click({ timeout: 4000, force: true }).catch(() => {});
       await targetPage.waitForTimeout(2500);
       return true;
     }
@@ -418,8 +432,8 @@ async function main() {
       .locator('button, a, div, span')
       .filter({ hasText: new RegExp(labelText, 'i') })
       .first();
-    const partialCount = await partialLoc.count().catch(() => 0);
-    if (partialCount > 0) {
+
+    if ((await partialLoc.count().catch(() => 0)) > 0) {
       log('TAB', `Đang chuyển sang tab chứa "${labelText}"...`);
       await partialLoc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
       await partialLoc.click({ timeout: 4000, force: true }).catch(() => {});
@@ -427,77 +441,20 @@ async function main() {
       return true;
     }
 
-    log('TAB', `Không tìm thấy nút tab "${labelText}" trên trang hiện tại.`);
+    log('TAB', `Không tìm thấy tab "${labelText}" trên trang.`);
     return false;
-  }
-
-  async function scanFootballElementsOnCurrentTab(targetPage, tabName) {
-    const candidates = await targetPage.evaluate(
-      ({ selector, includeKeywords, excludeKeywords }) => {
-        const norm = (s) =>
-          (s || '')
-            .toLowerCase()
-            .normalize('NFD')
-            .replace(/\p{Diacritic}/gu, '')
-            .replace(/đ/g, 'd')
-            .replace(/\s+/g, ' ')
-            .trim();
-
-        const inc = includeKeywords.map(norm);
-        const exc = excludeKeywords.map(norm);
-        const els = Array.from(document.querySelectorAll(selector));
-        const seenTexts = new Set();
-        const result = [];
-
-        for (let i = 0; i < els.length; i++) {
-          const el = els[i];
-          const rect = el.getBoundingClientRect();
-          if (rect.width === 0 || rect.height === 0) continue;
-
-          const rawText = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
-          const nText = norm(rawText);
-          if (!nText || nText.length > 220) continue;
-          if (exc.some((k) => nText.includes(k))) continue;
-          if (!inc.some((k) => nText.includes(k))) continue;
-          if (seenTexts.has(nText)) continue;
-
-          seenTexts.add(nText);
-          result.push({ index: i, text: rawText });
-        }
-        return result.slice(0, 20);
-      },
-      {
-        selector: CLICKABLE_SELECTOR,
-        includeKeywords: FOOTBALL_KEYWORDS,
-        excludeKeywords: EXCLUDE_KEYWORDS,
-      }
-    );
-
-    log('INFO', `[Tab ${tabName}] Tìm thấy ${candidates.length} mục bóng đá có thể bấm.`);
-
-    for (const item of candidates) {
-      const cleanedText = cleanLabel(item.text).slice(0, 100);
-      const isLive = tabName === 'Đang Diễn Ra';
-      const formattedLabel = `${cleanedText} (${tabName})`;
-      currentMatchMeta = { title: formattedLabel, isLive, tabName };
-      log('CLICK', `[Tab ${tabName}] Đang bấm vào mục: "${formattedLabel}"`);
-      try {
-        const targetEl = targetPage.locator(CLICKABLE_SELECTOR).nth(item.index);
-        await targetEl.scrollIntoViewIfNeeded({ timeout: 3000 });
-        await targetEl.click({ timeout: 4000, force: true });
-        await targetPage.waitForTimeout(2500);
-        await interactWithPlayer(targetPage, `CLICK-${tabName}`);
-      } catch (err) {
-        log('WARN', `Không click được mục "${formattedLabel}": ${err.message}`);
-      }
-    }
   }
 
   try {
     log('INFO', 'Đang mở trang chính...');
     await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(5000);
-    log('INFO', `Đã tải trang: ${page.url()} | Tiêu đề: ${await page.title()}`);
+    await scrollPageGradually(page);
+
+    for (const tabLabel of ['Đang Diễn Ra', 'Sắp Diễn Ra']) {
+      await clickTabByLabel(page, tabLabel);
+      await scrollPageGradually(page);
+    }
 
     const allFootballMatches = buildFootballMatchList(liveJsonPayload, TARGET_URL).slice(
       0,
@@ -506,17 +463,14 @@ async function main() {
 
     log(
       'INFO',
-      `Tổng số trận bóng đá sẽ mở trực tiếp (Đang Diễn Ra + Sắp Diễn Ra): ${allFootballMatches.length}`
+      `Tổng số trận bóng đá (Đang Diễn Ra + Sắp Diễn Ra) sẽ duyệt: ${allFootballMatches.length}`
     );
 
     for (const match of allFootballMatches) {
-      currentMatchMeta = {
-        title: match.title,
-        isLive: match.isLive,
-        tabName: match.tabName,
-      };
-      const streamsBefore = streamMap.size;
-      log('MATCH', `[${match.tabName}] Đang mở trận: "${match.title}" -> ${match.url}`);
+      activeMatchId = match.id;
+      activeMatchMeta = match;
+
+      log('MATCH', `[${match.tabName}] Đang mở: "${match.title}" -> ${match.url}`);
       try {
         await page.goto(match.url, { waitUntil: 'domcontentloaded', timeout: 35000 });
         await page.waitForTimeout(4000);
@@ -524,26 +478,38 @@ async function main() {
       } catch (err) {
         log('WARN', `Lỗi khi mở trận "${match.title}": ${err.message}`);
       }
-      const capturedCount = streamMap.size - streamsBefore;
+
+      const hasRealStream = streamByMatchId.has(match.id);
+      if (!hasRealStream) {
+        streamByMatchId.set(match.id, {
+          matchId: match.id,
+          title: match.title,
+          isLive: match.isLive,
+          tabName: match.tabName,
+          url: match.url,
+          isFallbackWebLink: true,
+          headers: {
+            'user-agent': deviceConfig.userAgent,
+            referer: TARGET_URL,
+            origin: new URL(TARGET_URL).origin,
+          },
+        });
+        log('FALLBACK', `[${match.title}] Chưa có luồng .m3u8, gán tạm web link: ${match.url}`);
+      }
+
       scannedMatchesLog.push({
         id: match.id,
         title: match.title,
         tabName: match.tabName,
         isLive: match.isLive,
         url: match.url,
-        capturedStreamCount: capturedCount,
+        hasM3u8Stream: hasRealStream,
+        assignedUrl: streamByMatchId.get(match.id).url,
       });
     }
 
-    for (const tabLabel of ['Đang Diễn Ra', 'Sắp Diễn Ra']) {
-      log('INFO', `Quay lại trang chính để quét tab "${tabLabel}"...`);
-      await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      await page.waitForTimeout(3500);
-      await clickTabByLabel(page, tabLabel);
-      await scanFootballElementsOnCurrentTab(page, tabLabel);
-    }
-
-    await page.waitForTimeout(3000);
+    activeMatchId = null;
+    activeMatchMeta = null;
   } catch (err) {
     log('ERROR', `Lỗi trong quá trình chạy bot: ${err.message}`);
   } finally {
@@ -552,22 +518,14 @@ async function main() {
   }
 
   const apiEndpoints = Array.from(apiMap.values());
-  const m3u8Streams = Array.from(streamMap.values());
+  const playlistEntries = Array.from(streamByMatchId.values());
+  const m3u8OnlyCount = playlistEntries.filter((e) => !e.isFallbackWebLink).length;
+  const fallbackCount = playlistEntries.filter((e) => e.isFallbackWebLink).length;
   const iframes = Array.from(iframeSet);
 
-  log('SUMMARY', `Tổng số API bắt được: ${apiEndpoints.length}`);
-  for (const api of apiEndpoints) {
-    log('API_LIST', `  - [${api.status ?? 'N/A'}] ${api.method} ${api.url}`);
-  }
-
-  log('SUMMARY', `Tổng số frame/player URL bắt được: ${iframes.length}`);
-  for (const frUrl of iframes) {
-    log('IFRAME_LIST', `  - ${frUrl}`);
-  }
-
-  log('SUMMARY', `Tổng số luồng .m3u8 bóng đá bắt được: ${m3u8Streams.length}`);
-  for (const st of m3u8Streams) {
-    log('M3U8_LIST', `  - ${st.title} -> ${st.url}`);
+  log('SUMMARY', `Tổng số trận đưa vào danh sách: ${playlistEntries.length} (${m3u8OnlyCount} có .m3u8, ${fallbackCount} gán tạm web link)`);
+  for (const item of playlistEntries) {
+    log('ENTRY', `  - ${item.title} -> ${item.url}`);
   }
 
   const outputDir = path.resolve('output');
@@ -577,18 +535,19 @@ async function main() {
     generatedAt: new Date().toISOString(),
     targetUrl: TARGET_URL,
     liveJsonUrl: LIVE_JSON_URL,
-    filterMode: 'football_ongoing_and_upcoming_with_schedule_and_teams',
+    filterMode: 'football_ongoing_and_upcoming_with_fallback_web_link',
+    totalEntries: playlistEntries.length,
+    m3u8StreamCount: m3u8OnlyCount,
+    fallbackWebLinkCount: fallbackCount,
     apiCount: apiEndpoints.length,
     iframeCount: iframes.length,
-    streamCount: m3u8Streams.length,
-    scannedMatchesCount: scannedMatchesLog.length,
     scannedMatches: scannedMatchesLog,
     apiEndpoints,
     iframes,
-    m3u8Streams,
+    entries: playlistEntries,
   };
 
-  const m3uContent = buildM3uContent(m3u8Streams, deviceConfig.userAgent);
+  const m3uContent = buildM3uContent(playlistEntries, deviceConfig.userAgent);
 
   await fs.writeFile(
     path.join(outputDir, 'result.json'),
