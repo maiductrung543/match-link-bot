@@ -7,7 +7,10 @@ const LIVE_JSON_URL =
   process.env.LIVE_JSON_URL ||
   'https://live-api.keonhacaitp.one/storage/livestream/live.json';
 
-const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || 50);
+const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || 20);
+const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || 180000); // 3 phút
+const GOTO_TIMEOUT_MS = Number(process.env.GOTO_TIMEOUT_MS || 15000);
+const SETTLE_WAIT_MS = Number(process.env.SETTLE_WAIT_MS || 1800);
 
 const FOOTBALL_KEYWORDS = [
   'football',
@@ -52,17 +55,6 @@ const PLAYER_SELECTORS = [
   '.vjs-tech',
   'button[class*="play"]',
 ];
-
-const CLICKABLE_SELECTOR = [
-  'a',
-  'button',
-  '[role="button"]',
-  '[onclick]',
-  '[class*="match"]',
-  '[class*="live"]',
-  '[class*="item"]',
-  '[class*="card"]',
-].join(', ');
 
 function log(level, message, extra = null) {
   const ts = new Date().toISOString();
@@ -265,10 +257,14 @@ function buildM3uContent(entries, fallbackUserAgent) {
 }
 
 async function main() {
+  const startTime = Date.now();
+  const isDeadlineReached = () => Date.now() - startTime >= MAX_TOTAL_RUNTIME_MS;
+
   log(
     'INFO',
-    `Bắt đầu chạy bot (Đang Diễn Ra + Sắp Diễn Ra, định dạng Ngày giờ - Tên trận - Tên BLV, gán tạm web link khi chưa có .m3u8). Target URL: ${TARGET_URL}`
+    `Bắt đầu chạy bot (MAX_MATCHES=${MAX_MATCHES_TO_VISIT}, MAX_RUNTIME=${MAX_TOTAL_RUNTIME_MS}ms). Target URL: ${TARGET_URL}`
   );
+
   const deviceConfig = devices['iPhone 14'] || {
     userAgent:
       'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
@@ -289,6 +285,15 @@ async function main() {
   const context = await browser.newContext({
     ...deviceConfig,
     ignoreHTTPSErrors: true,
+  });
+
+  // Chặn tài nguyên nặng (ảnh, font, media) để tăng tốc tải trang trên GitHub Actions
+  await context.route('**/*', (route) => {
+    const type = route.request().resourceType();
+    if (['image', 'font', 'media'].includes(type)) {
+      return route.abort().catch(() => {});
+    }
+    return route.continue().catch(() => {});
   });
 
   const recordStreamForActiveMatch = (url, headers = {}, pageUrl = '') => {
@@ -315,28 +320,24 @@ async function main() {
   };
 
   const attachListeners = (page) => {
+    page.setDefaultTimeout(GOTO_TIMEOUT_MS);
+
     page.on('request', (req) => {
       const url = req.url();
       const type = req.resourceType();
       const headers = req.headers();
 
-      if (isLikelyApi(url, type)) {
-        if (!apiMap.has(url)) {
-          apiMap.set(url, {
-            url,
-            method: req.method(),
-            resourceType: type,
-            status: null,
-          });
-          log('API', `Phát hiện API [${req.method()}]: ${url}`);
-        }
+      if (isLikelyApi(url, type) && !apiMap.has(url)) {
+        apiMap.set(url, {
+          url,
+          method: req.method(),
+          resourceType: type,
+          status: null,
+        });
       }
 
-      if (type === 'subframe' || url.includes('embed') || url.includes('player')) {
-        if (!iframeSet.has(url)) {
-          iframeSet.add(url);
-          log('IFRAME', `Phát hiện frame/player URL: ${url}`);
-        }
+      if ((type === 'subframe' || url.includes('embed') || url.includes('player')) && !iframeSet.has(url)) {
+        iframeSet.add(url);
       }
 
       recordStreamForActiveMatch(url, headers, page.url());
@@ -348,8 +349,7 @@ async function main() {
         apiMap.get(url).status = res.status();
       }
 
-      const reqHeaders = res.request().headers();
-      recordStreamForActiveMatch(url, reqHeaders, page.url());
+      recordStreamForActiveMatch(url, res.request().headers(), page.url());
 
       if (url.includes('live.json') && res.ok()) {
         try {
@@ -359,11 +359,9 @@ async function main() {
           const footballItems = Array.isArray(jsonData?.response)
             ? jsonData.response.filter(isFootballMatchItem)
             : [];
-          const liveFootballCount = footballItems.filter(isLiveMatchItem).length;
-          const upcomingFootballCount = footballItems.length - liveFootballCount;
           log(
             'INFO',
-            `Đã đọc live.json (${totalItems} tổng, ${footballItems.length} bóng đá: ${liveFootballCount} Đang Diễn Ra, ${upcomingFootballCount} Sắp Diễn Ra).`
+            `Đã đọc live.json (${totalItems} tổng, ${footballItems.length} bóng đá).`
           );
         } catch (err) {
           log('WARN', `Không parse được JSON từ live.json: ${err.message}`);
@@ -373,88 +371,53 @@ async function main() {
   };
 
   context.on('page', (newPage) => {
-    log('INFO', `Mở tab/page mới: ${newPage.url() || 'about:blank'}`);
     attachListeners(newPage);
   });
 
   const page = await context.newPage();
   attachListeners(page);
 
-  async function scrollPageGradually(targetPage) {
-    for (let step = 0; step < 5; step++) {
-      await targetPage.evaluate(() => {
-        window.scrollBy(0, Math.floor(window.innerHeight * 0.9));
-      });
-      await targetPage.waitForTimeout(700);
-    }
-    await targetPage.evaluate(() => {
-      window.scrollTo(0, 0);
-    });
-    await targetPage.waitForTimeout(500);
-  }
-
-  async function interactWithPlayer(targetPage, label) {
+  async function fastInteractPlayer(targetPage) {
     for (const pSel of PLAYER_SELECTORS) {
+      if (isDeadlineReached()) break;
       const loc = targetPage.locator(pSel).first();
       const count = await targetPage.locator(pSel).count().catch(() => 0);
       if (count > 0) {
-        log('PLAYER', `[${label}] Tương tác selector "${pSel}" (số lượng: ${count})`);
-        await loc.click({ timeout: 2500, force: true }).catch(() => {});
-        await targetPage.waitForTimeout(1500);
+        await loc.click({ timeout: 1200, force: true }).catch(() => {});
+        await targetPage.waitForTimeout(400);
+        if (activeMatchId && streamByMatchId.has(activeMatchId)) break;
       }
     }
 
-    const frames = targetPage.frames();
-    for (const fr of frames) {
+    for (const fr of targetPage.frames()) {
       const fUrl = fr.url();
       if (fUrl && fUrl !== 'about:blank' && !iframeSet.has(fUrl)) {
         iframeSet.add(fUrl);
-        log('IFRAME', `Frame đang hoạt động: ${fUrl}`);
       }
     }
   }
 
-  async function clickTabByLabel(targetPage, labelText) {
-    const exactLoc = targetPage
-      .locator('button, a, div, span')
-      .filter({ hasText: new RegExp(`^\\s*${labelText}\\s*$`, 'i') })
-      .first();
-
-    if ((await exactLoc.count().catch(() => 0)) > 0) {
-      log('TAB', `Đang chuyển sang tab "${labelText}"...`);
-      await exactLoc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
-      await exactLoc.click({ timeout: 4000, force: true }).catch(() => {});
-      await targetPage.waitForTimeout(2500);
-      return true;
+  async function quickScanTabs(targetPage) {
+    for (const tabLabel of ['Đang Diễn Ra', 'Sắp Diễn Ra']) {
+      if (isDeadlineReached()) break;
+      const tabLoc = targetPage
+        .locator('button, a, div, span')
+        .filter({ hasText: new RegExp(tabLabel, 'i') })
+        .first();
+      if ((await tabLoc.count().catch(() => 0)) > 0) {
+        await tabLoc.click({ timeout: 2000, force: true }).catch(() => {});
+        await targetPage.waitForTimeout(800);
+        await targetPage.evaluate(() => window.scrollBy(0, 700)).catch(() => {});
+        await targetPage.waitForTimeout(500);
+      }
     }
-
-    const partialLoc = targetPage
-      .locator('button, a, div, span')
-      .filter({ hasText: new RegExp(labelText, 'i') })
-      .first();
-
-    if ((await partialLoc.count().catch(() => 0)) > 0) {
-      log('TAB', `Đang chuyển sang tab chứa "${labelText}"...`);
-      await partialLoc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
-      await partialLoc.click({ timeout: 4000, force: true }).catch(() => {});
-      await targetPage.waitForTimeout(2500);
-      return true;
-    }
-
-    log('TAB', `Không tìm thấy tab "${labelText}" trên trang.`);
-    return false;
   }
 
   try {
     log('INFO', 'Đang mở trang chính...');
-    await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await page.waitForTimeout(5000);
-    await scrollPageGradually(page);
-
-    for (const tabLabel of ['Đang Diễn Ra', 'Sắp Diễn Ra']) {
-      await clickTabByLabel(page, tabLabel);
-      await scrollPageGradually(page);
-    }
+    await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: GOTO_TIMEOUT_MS });
+    await page.waitForTimeout(2200);
+    await quickScanTabs(page);
 
     const allFootballMatches = buildFootballMatchList(liveJsonPayload, TARGET_URL).slice(
       0,
@@ -463,20 +426,25 @@ async function main() {
 
     log(
       'INFO',
-      `Tổng số trận bóng đá (Đang Diễn Ra + Sắp Diễn Ra) sẽ duyệt: ${allFootballMatches.length}`
+      `Tổng số trận bóng đá (Đang Diễn Ra + Sắp Diễn Ra) sẽ xử lý: ${allFootballMatches.length}`
     );
 
     for (const match of allFootballMatches) {
+      if (isDeadlineReached()) {
+        log('WARN', 'Đã chạm giới hạn thời gian chạy an toàn, dừng duyệt thêm để xuất file kịp lúc.');
+        break;
+      }
+
       activeMatchId = match.id;
       activeMatchMeta = match;
 
       log('MATCH', `[${match.tabName}] Đang mở: "${match.title}" -> ${match.url}`);
       try {
-        await page.goto(match.url, { waitUntil: 'domcontentloaded', timeout: 35000 });
-        await page.waitForTimeout(4000);
-        await interactWithPlayer(page, match.id);
+        await page.goto(match.url, { waitUntil: 'domcontentloaded', timeout: GOTO_TIMEOUT_MS });
+        await page.waitForTimeout(SETTLE_WAIT_MS);
+        await fastInteractPlayer(page);
       } catch (err) {
-        log('WARN', `Lỗi khi mở trận "${match.title}": ${err.message}`);
+        log('WARN', `Lỗi/timeout khi mở trận "${match.title}": ${err.message}`);
       }
 
       const hasRealStream = streamByMatchId.has(match.id);
@@ -494,7 +462,6 @@ async function main() {
             origin: new URL(TARGET_URL).origin,
           },
         });
-        log('FALLBACK', `[${match.title}] Chưa có luồng .m3u8, gán tạm web link: ${match.url}`);
       }
 
       scannedMatchesLog.push({
@@ -513,7 +480,7 @@ async function main() {
   } catch (err) {
     log('ERROR', `Lỗi trong quá trình chạy bot: ${err.message}`);
   } finally {
-    await browser.close();
+    await browser.close().catch(() => {});
     log('INFO', 'Đã đóng trình duyệt.');
   }
 
@@ -523,19 +490,20 @@ async function main() {
   const fallbackCount = playlistEntries.filter((e) => e.isFallbackWebLink).length;
   const iframes = Array.from(iframeSet);
 
-  log('SUMMARY', `Tổng số trận đưa vào danh sách: ${playlistEntries.length} (${m3u8OnlyCount} có .m3u8, ${fallbackCount} gán tạm web link)`);
-  for (const item of playlistEntries) {
-    log('ENTRY', `  - ${item.title} -> ${item.url}`);
-  }
+  log(
+    'SUMMARY',
+    `Hoàn tất: ${playlistEntries.length} trận (${m3u8OnlyCount} có .m3u8, ${fallbackCount} gán tạm web link).`
+  );
 
   const outputDir = path.resolve('output');
   await fs.mkdir(outputDir, { recursive: true });
 
   const resultPayload = {
     generatedAt: new Date().toISOString(),
+    elapsedMs: Date.now() - startTime,
     targetUrl: TARGET_URL,
     liveJsonUrl: LIVE_JSON_URL,
-    filterMode: 'football_ongoing_and_upcoming_with_fallback_web_link',
+    filterMode: 'football_ongoing_and_upcoming_fast_with_fallback',
     totalEntries: playlistEntries.length,
     m3u8StreamCount: m3u8OnlyCount,
     fallbackWebLinkCount: fallbackCount,
