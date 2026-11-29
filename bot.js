@@ -8,8 +8,8 @@ const LIVE_JSON_URL =
   'https://live-api.keonhacaitp.one/storage/livestream/live.json';
 
 const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || 20);
-const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || 180000); // 3 phút
-const GOTO_TIMEOUT_MS = Number(process.env.GOTO_TIMEOUT_MS || 15000);
+const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || 180000);
+const GOTO_TIMEOUT_MS = Number(process.env.GOTO_TIMEOUT_MS || 18000);
 const SETTLE_WAIT_MS = Number(process.env.SETTLE_WAIT_MS || 1800);
 
 const FOOTBALL_KEYWORDS = [
@@ -110,6 +110,8 @@ function extractCasterName(item) {
     item?.blv,
     item?.caster_name,
     item?.commentator,
+    item?.streamer?.name,
+    item?.streamer,
   ];
   for (const c of candidates) {
     const cleaned = cleanLabel(typeof c === 'string' ? c : c?.title || '');
@@ -118,13 +120,35 @@ function extractCasterName(item) {
   return 'Chưa rõ BLV';
 }
 
+function extractMatchListFromPayload(payload) {
+  if (!payload) return [];
+  if (Array.isArray(payload)) return payload;
+  if (Array.isArray(payload?.response)) return payload.response;
+  if (Array.isArray(payload?.data)) return payload.data;
+  if (Array.isArray(payload?.matches)) return payload.matches;
+  if (Array.isArray(payload?.list)) return payload.list;
+  if (payload?.data && Array.isArray(payload.data.response)) return payload.data.response;
+  if (payload?.data && Array.isArray(payload.data.matches)) return payload.data.matches;
+  return [];
+}
+
 function isFootballMatchItem(item) {
-  const rawType = normalizeText(item?.type || '');
+  const rawType = normalizeText(item?.type || item?.sport || item?.category || '');
   if (rawType) {
-    return rawType === 'football' || rawType.includes('bong da');
+    if (
+      rawType.includes('esport') ||
+      rawType.includes('cs2') ||
+      rawType.includes('volleyball') ||
+      rawType.includes('bong chuyen')
+    ) {
+      return false;
+    }
+    if (rawType === 'football' || rawType.includes('bong da') || rawType.includes('soccer')) {
+      return true;
+    }
   }
   const combined = normalizeText(
-    `${item?.league?.title || ''} ${item?.teams?.home?.name || ''} ${item?.teams?.away?.name || ''}`
+    `${item?.league?.title || item?.league_name || ''} ${item?.teams?.home?.name || item?.home_team || ''} ${item?.teams?.away?.name || item?.away_team || ''}`
   );
   if (EXCLUDE_KEYWORDS.some((k) => combined.includes(normalizeText(k)))) {
     return false;
@@ -133,7 +157,13 @@ function isFootballMatchItem(item) {
 }
 
 function isLiveMatchItem(item) {
-  return item?.is_live === true || String(item?.status_code || '').toUpperCase() === 'LIVE';
+  return (
+    item?.is_live === true ||
+    item?.live === true ||
+    ['LIVE', 'ONGOING', 'IN_PLAY', 'INPLAY'].includes(
+      String(item?.status_code || item?.status || '').toUpperCase()
+    )
+  );
 }
 
 function formatDateTimeOrder(rawDate = '', rawTime = '') {
@@ -156,9 +186,12 @@ function formatDateTimeOrder(rawDate = '', rawTime = '') {
 }
 
 function buildOrderedMatchTitle(item) {
-  const dateTime = formatDateTimeOrder(item?.date || item?.day_month || '', item?.time || '');
-  const home = cleanTeamName(item?.teams?.home?.name || '');
-  const away = cleanTeamName(item?.teams?.away?.name || '');
+  const dateTime = formatDateTimeOrder(
+    item?.date || item?.day_month || item?.match_date || '',
+    item?.time || item?.match_time || ''
+  );
+  const home = cleanTeamName(item?.teams?.home?.name || item?.home_name || item?.homeTeam || '');
+  const away = cleanTeamName(item?.teams?.away?.name || item?.away_name || item?.awayTeam || '');
   const caster = extractCasterName(item);
 
   let matchName = '';
@@ -166,7 +199,11 @@ function buildOrderedMatchTitle(item) {
     matchName =
       normalizeText(home) === normalizeText(away) ? home : `${home} vs ${away}`;
   } else {
-    matchName = home || away || cleanLabel(item?.league?.title || '') || 'Trận bóng đá';
+    matchName =
+      home ||
+      away ||
+      cleanLabel(item?.title || item?.match_title || item?.league?.title || '') ||
+      'Trận bóng đá';
   }
 
   return `${dateTime} - ${matchName} - ${caster}`;
@@ -198,10 +235,10 @@ function formatDayMonthSlug(rawDate = '') {
 }
 
 function buildFootballMatchList(payload, baseUrl) {
-  const list = Array.isArray(payload?.response) ? payload.response : [];
+  const list = extractMatchListFromPayload(payload);
   const origin = new URL(baseUrl).origin;
   const matches = [];
-  const seenUrls = new Set();
+  const seenKeys = new Set();
 
   const sorted = [...list].sort((a, b) => {
     const aLive = isLiveMatchItem(a) ? 0 : 1;
@@ -209,29 +246,44 @@ function buildFootballMatchList(payload, baseUrl) {
     return aLive - bLive;
   });
 
-  for (const item of sorted) {
+  for (let idx = 0; idx < sorted.length; idx++) {
+    const item = sorted[idx];
     if (!isFootballMatchItem(item)) continue;
 
-    const homeSlug = item?.teams?.home?.slug || slugify(item?.teams?.home?.name || '');
-    const awaySlug = item?.teams?.away?.slug || slugify(item?.teams?.away?.name || '');
-    const dm = formatDayMonthSlug(item?.date || item?.day_month || '');
-    const id = String(item?.id || '').trim();
+    const homeName = item?.teams?.home?.name || item?.home_name || item?.homeTeam || '';
+    const awayName = item?.teams?.away?.name || item?.away_name || item?.awayTeam || '';
+    const homeSlug = item?.teams?.home?.slug || slugify(homeName);
+    const awaySlug = item?.teams?.away?.slug || slugify(awayName);
+    const dm = formatDayMonthSlug(item?.date || item?.day_month || item?.match_date || '');
+    const id = String(item?.id || item?.match_id || `idx-${idx + 1}`).trim();
     const title = buildOrderedMatchTitle(item);
     const isLive = isLiveMatchItem(item);
     const tabName = isLive ? 'Đang Diễn Ra' : 'Sắp Diễn Ra';
 
-    if (homeSlug && awaySlug && dm && id) {
-      const matchUrl = `${origin}/truc-tiep-${homeSlug}-vs-${awaySlug}-${dm}-${id}`;
-      if (!seenUrls.has(matchUrl)) {
-        seenUrls.add(matchUrl);
-        matches.push({
-          url: matchUrl,
-          title,
-          id,
-          isLive,
-          tabName,
-        });
-      }
+    const directUrl =
+      item?.url ||
+      item?.match_url ||
+      item?.link ||
+      (homeSlug && awaySlug && dm && item?.id
+        ? `${origin}/truc-tiep-${homeSlug}-vs-${awaySlug}-${dm}-${item.id}`
+        : homeSlug && awaySlug && item?.id
+        ? `${origin}/truc-tiep-${homeSlug}-vs-${awaySlug}-${item.id}`
+        : baseUrl);
+
+    const matchUrl = directUrl.startsWith('http')
+      ? directUrl
+      : `${origin}${directUrl.startsWith('/') ? '' : '/'}${directUrl}`;
+
+    const dedupKey = `${id}|${title}`;
+    if (!seenKeys.has(dedupKey)) {
+      seenKeys.add(dedupKey);
+      matches.push({
+        url: matchUrl,
+        title,
+        id,
+        isLive,
+        tabName,
+      });
     }
   }
 
@@ -256,13 +308,65 @@ function buildM3uContent(entries, fallbackUserAgent) {
   return `${lines.join('\n')}\n`;
 }
 
+async function fetchLiveJsonReliably(context, page, url) {
+  // 1. Thử fetch qua context.request của Playwright
+  try {
+    const res = await context.request.get(url, { timeout: 12000 });
+    if (res.ok()) {
+      const json = await res.json();
+      if (extractMatchListFromPayload(json).length > 0) {
+        log('INFO', `Lấy dữ liệu thành công từ LIVE_JSON_URL qua context.request: ${url}`);
+        return json;
+      }
+    }
+  } catch (err) {
+    log('WARN', `context.request lỗi khi đọc live.json: ${err.message}`);
+  }
+
+  // 2. Thử fetch trực tiếp trong ngữ cảnh trang web
+  try {
+    const json = await page.evaluate(async (targetApiUrl) => {
+      const resp = await fetch(targetApiUrl, { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      return await resp.json();
+    }, url);
+    if (extractMatchListFromPayload(json).length > 0) {
+      log('INFO', `Lấy dữ liệu thành công từ LIVE_JSON_URL qua page.fetch: ${url}`);
+      return json;
+    }
+  } catch (err) {
+    log('WARN', `page.fetch lỗi khi đọc live.json: ${err.message}`);
+  }
+
+  // 3. Thử fetch bằng Node fetch mặc định
+  try {
+    const resp = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0',
+        Referer: TARGET_URL,
+      },
+    });
+    if (resp.ok) {
+      const json = await resp.json();
+      if (extractMatchListFromPayload(json).length > 0) {
+        log('INFO', `Lấy dữ liệu thành công từ LIVE_JSON_URL qua Node fetch: ${url}`);
+        return json;
+      }
+    }
+  } catch (err) {
+    log('WARN', `Node fetch lỗi khi đọc live.json: ${err.message}`);
+  }
+
+  return null;
+}
+
 async function main() {
   const startTime = Date.now();
   const isDeadlineReached = () => Date.now() - startTime >= MAX_TOTAL_RUNTIME_MS;
 
   log(
     'INFO',
-    `Bắt đầu chạy bot (MAX_MATCHES=${MAX_MATCHES_TO_VISIT}, MAX_RUNTIME=${MAX_TOTAL_RUNTIME_MS}ms). Target URL: ${TARGET_URL}`
+    `Bắt đầu chạy bot (lấy live.json tin cậy + tránh xuất file rỗng). Target URL: ${TARGET_URL}`
   );
 
   const deviceConfig = devices['iPhone 14'] || {
@@ -287,7 +391,6 @@ async function main() {
     ignoreHTTPSErrors: true,
   });
 
-  // Chặn tài nguyên nặng (ảnh, font, media) để tăng tốc tải trang trên GitHub Actions
   await context.route('**/*', (route) => {
     const type = route.request().resourceType();
     if (['image', 'font', 'media'].includes(type)) {
@@ -354,17 +457,12 @@ async function main() {
       if (url.includes('live.json') && res.ok()) {
         try {
           const jsonData = await res.json();
-          liveJsonPayload = jsonData;
-          const totalItems = Array.isArray(jsonData?.response) ? jsonData.response.length : 0;
-          const footballItems = Array.isArray(jsonData?.response)
-            ? jsonData.response.filter(isFootballMatchItem)
-            : [];
-          log(
-            'INFO',
-            `Đã đọc live.json (${totalItems} tổng, ${footballItems.length} bóng đá).`
-          );
+          if (extractMatchListFromPayload(jsonData).length > 0) {
+            liveJsonPayload = jsonData;
+            log('INFO', `Bắt được live.json từ response trình duyệt (${url}).`);
+          }
         } catch (err) {
-          log('WARN', `Không parse được JSON từ live.json: ${err.message}`);
+          log('WARN', `Không parse được JSON từ response live.json: ${err.message}`);
         }
       }
     });
@@ -397,36 +495,58 @@ async function main() {
     }
   }
 
-  async function quickScanTabs(targetPage) {
-    for (const tabLabel of ['Đang Diễn Ra', 'Sắp Diễn Ra']) {
-      if (isDeadlineReached()) break;
-      const tabLoc = targetPage
-        .locator('button, a, div, span')
-        .filter({ hasText: new RegExp(tabLabel, 'i') })
-        .first();
-      if ((await tabLoc.count().catch(() => 0)) > 0) {
-        await tabLoc.click({ timeout: 2000, force: true }).catch(() => {});
-        await targetPage.waitForTimeout(800);
-        await targetPage.evaluate(() => window.scrollBy(0, 700)).catch(() => {});
-        await targetPage.waitForTimeout(500);
-      }
-    }
-  }
-
   try {
     log('INFO', 'Đang mở trang chính...');
-    await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: GOTO_TIMEOUT_MS });
-    await page.waitForTimeout(2200);
-    await quickScanTabs(page);
+    await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: GOTO_TIMEOUT_MS }).catch((err) => {
+      log('WARN', `Trang chính tải chậm/lỗi: ${err.message}`);
+    });
+    await page.waitForTimeout(2500);
 
-    const allFootballMatches = buildFootballMatchList(liveJsonPayload, TARGET_URL).slice(
+    // Luôn đảm bảo có dữ liệu liveJsonPayload tin cậy từ LIVE_JSON_URL nếu response chưa bắt kịp
+    if (!liveJsonPayload || extractMatchListFromPayload(liveJsonPayload).length === 0) {
+      liveJsonPayload = await fetchLiveJsonReliably(context, page, LIVE_JSON_URL);
+    }
+
+    let allFootballMatches = buildFootballMatchList(liveJsonPayload, TARGET_URL).slice(
       0,
       MAX_MATCHES_TO_VISIT
     );
 
+    // Dự phòng cuối cùng nếu API không trả danh sách: lấy link trực tiếp từ DOM trang chủ
+    if (allFootballMatches.length === 0) {
+      log('WARN', 'API không trả danh sách trận, quét link dự phòng từ DOM trang chủ...');
+      const domLinks = await page.evaluate((originUrl) => {
+        const anchors = Array.from(document.querySelectorAll('a[href]'));
+        const results = [];
+        const seen = new Set();
+        for (const a of anchors) {
+          const href = a.getAttribute('href') || '';
+          const text = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
+          if (!href || !text || text.length < 4 || text.length > 160) continue;
+          const full = href.startsWith('http')
+            ? href
+            : `${originUrl}${href.startsWith('/') ? '' : '/'}${href}`;
+          if (seen.has(full)) continue;
+          if (/truc-tiep|match|live|bong-da/i.test(full) || /vs/i.test(text)) {
+            seen.add(full);
+            results.push({ url: full, title: text });
+          }
+        }
+        return results.slice(0, 15);
+      }, new URL(TARGET_URL).origin);
+
+      allFootballMatches = domLinks.map((d, i) => ({
+        id: `dom-${i + 1}`,
+        title: `Chưa rõ giờ - ${cleanLabel(d.title)} - Chưa rõ BLV`,
+        url: d.url,
+        isLive: true,
+        tabName: 'Đang Diễn Ra',
+      }));
+    }
+
     log(
       'INFO',
-      `Tổng số trận bóng đá (Đang Diễn Ra + Sắp Diễn Ra) sẽ xử lý: ${allFootballMatches.length}`
+      `Tổng số trận bóng đá sẽ xử lý (Đang Diễn Ra + Sắp Diễn Ra): ${allFootballMatches.length}`
     );
 
     for (const match of allFootballMatches) {
@@ -503,7 +623,7 @@ async function main() {
     elapsedMs: Date.now() - startTime,
     targetUrl: TARGET_URL,
     liveJsonUrl: LIVE_JSON_URL,
-    filterMode: 'football_ongoing_and_upcoming_fast_with_fallback',
+    filterMode: 'football_reliable_live_json_with_fallback',
     totalEntries: playlistEntries.length,
     m3u8StreamCount: m3u8OnlyCount,
     fallbackWebLinkCount: fallbackCount,
