@@ -1,81 +1,91 @@
 #EXTM3U
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - Trận bóng đá - Chồn
+#EXTINF:-1 group-title="Giờ Vàng TV",[22:30 29/11] Georgia vs Portugal [ Chưa rõ BLV ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.baby/
+#EXTHTTP:{"origin":"https://giovang.baby"}
+https://pzhgifbkllliv.vcdn.cloud/1795934787_hd/1795934787_hd@720p.m3u8
+#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Trận bóng đá [ Chồn ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795574991_hd/1795574991_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - Brighton Hove Albion vs Newcastle United - Tèo
+#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Brighton Hove Albion vs Newcastle United [ Tèo ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795934203_hd/1795934203_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - F1 - Ngu
+#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] F1 [ Ngu ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795843493_hd/1795843493_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - Toulouse vs Stade Rennais Fc - Riko
+#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Toulouse vs Stade Rennais Fc [ Riko ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795842561_hd/1795842561_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - Arsenal vs City - Ben
+#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Arsenal vs City [ Ben ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795842599_hd/1795842599_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - Arsenal vs City - Ben
+#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Arsenal vs City [ Ben ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795842582_hd/1795842582_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - Arsenal vs City - Ben
+#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Arsenal vs City [ Ben ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795842591_hd/1795842591_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - Trận bóng đá - Trĩ
+#EXTINF:-1 group-title="Giờ Vàng TV",[29/11] Trận bóng đá [ Trĩ ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795842626_hd/1795842626_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - As Roma vs Monza - Tỵ
+#EXTINF:-1 group-title="Giờ Vàng TV",[30/11] As Roma vs Monza [ Tỵ ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795842656_hd/1795842656_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",Chưa rõ giờ - Trận bóng đá - Hứa
+#EXTINF:-1 group-title="Giờ Vàng TV",[30/11] Trận bóng đá [ Hứa ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795938224_hd/1795938224_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",29/11 21:00 - Italy vs Spain - Mù
+#EXTINF:-1 group-title="Giờ Vàng TV",[21:00 29/11] Italy vs Spain [ Mù ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795934539_hd/1795934539_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",29/11 22:00 - Nu - Sún
+#EXTINF:-1 group-title="Giờ Vàng TV",[22:00 29/11] Nu [ Sún ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795935087_hd/1795935087_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",29/11 21:05 - Crystal Palace vs Hull City - Hấu
+#EXTINF:-1 group-title="Giờ Vàng TV",[21:05 29/11] Crystal Palace vs Hull City [ Hấu ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795574958_hd/1795574958_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",29/11 21:05 - Fulham vs Afc - Riko
+#EXTINF:-1 group-title="Giờ Vàng TV",[21:05 29/11] Fulham vs Afc [ Riko ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795575010_hd/1795575010_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",29/11 21:00 - Us Sassuolo Calcio vs Napoli - Hứa
+#EXTINF:-1 group-title="Giờ Vàng TV",[21:00 29/11] Us Sassuolo Calcio vs Napoli [ Hứa ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795575075_hd/1795575075_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",29/11 21:30 - Sc Freiburg vs Rb Leipzig - Trĩ
+#EXTINF:-1 group-title="Giờ Vàng TV",[21:30 29/11] Sc Freiburg vs Rb Leipzig [ Trĩ ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795575098_hd/1795575098_hd@720p.m3u8
+#EXTINF:-1 group-title="Giờ Vàng TV",[22:15 29/11] Deportivo La Coruna vs Barcelona [ Mason ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.baby/
+#EXTHTTP:{"origin":"https://giovang.baby"}
+https://pzhgifbkllliv.vcdn.cloud/1795575126_hd/1795575126_hd@720p.m3u8
