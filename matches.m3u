@@ -1,11 +1,16 @@
 #EXTM3U
-#EXTINF:-1 group-title="LIVE",PGL Major Singapore 2026 Stage 2 - PGL Major Stage 2 vs Swiss Round 3-Stream B (LIVE)
+#EXTINF:-1 group-title="Bóng đá LIVE",[29/11 18:00] V-League: Hải Phòng vs Thể Công Viettel (LIVE)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
-https://pzhgifbkllliv.vcdn.cloud/1795879521_hd/1795879521_hd@720p.m3u8
-#EXTINF:-1 group-title="LIVE",Bóng Đá live
+https://pzhgifbkllliv.vcdn.cloud/1795574848_hd/1795574848_hd@720p.m3u8
+#EXTINF:-1 group-title="Bóng đá LIVE",[29/11 18:30] Seria A: Udinese vs Fiorentina (LIVE)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
-https://pzhgifbkllliv.vcdn.cloud/1795934960_hd/1795934960_hd@720p.m3u8
+https://pzhgifbkllliv.vcdn.cloud/1795574862_hd/1795574862_hd@720p.m3u8
+#EXTINF:-1 group-title="Bóng đá LIVE",[29/11 19:00] Hạng Nhất Anh: Swansea City vs Cardiff City (LIVE)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.baby/
+#EXTHTTP:{"origin":"https://giovang.baby"}
+https://pzhgifbkllliv.vcdn.cloud/1795574933_hd/1795574933_hd@720p.m3u8
