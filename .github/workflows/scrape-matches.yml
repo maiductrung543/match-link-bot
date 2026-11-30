@@ -2,7 +2,7 @@ name: Scrape Match Links
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/20 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
       - name: Run bot
         env:
           TARGET_URL: 'https://giovang.baby'
-          MAX_CLICKS: '6'
+          MAX_MATCHES: '40'
         run: node bot.js
 
       - name: Commit and push matches.m3u to repo
