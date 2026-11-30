@@ -37,13 +37,26 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add matches.m3u
-          if ! git diff --staged --quiet; then
-            git commit -m "Update matches.m3u"
-            git push
-          else
+          if git diff --staged --quiet; then
             echo "matches.m3u không có thay đổi mới."
+            exit 0
           fi
+
+          git commit -m "Update matches.m3u"
+
+          # Đồng bộ commit mới từ nhánh main trước khi push để tránh lỗi (fetch first)
+          if ! git pull --rebase --autostash origin main; then
+            git rebase --abort || true
+            git fetch origin main
+            git checkout -B main origin/main
+            git checkout --theirs matches.m3u 2>/dev/null || true
+            git add matches.m3u
+            git commit -m "Update matches.m3u" --allow-empty
+          fi
+
+          git push origin main
 
       - name: Upload result artifacts
         uses: actions/upload-artifact@v4
