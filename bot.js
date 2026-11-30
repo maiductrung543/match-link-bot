@@ -11,6 +11,8 @@ const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || 40);
 const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || 180000);
 const GOTO_TIMEOUT_MS = Number(process.env.GOTO_TIMEOUT_MS || 18000);
 const SETTLE_WAIT_MS = Number(process.env.SETTLE_WAIT_MS || 2400);
+const MAX_PAST_HOURS = Number(process.env.MAX_PAST_HOURS || 3.5);
+const KEEP_UPCOMING_HOURS = Number(process.env.KEEP_UPCOMING_HOURS || 18);
 
 const GROUP_NAME = process.env.M3U_GROUP_NAME || 'Giờ Vàng TV';
 
@@ -86,16 +88,6 @@ function cleanLabel(text = '') {
     .replace(/\s+/g, ' ')
     .replace(/,/g, ' -')
     .trim();
-}
-
-function sanitizeLogoUrl(rawUrl = '') {
-  const cleaned = String(rawUrl || '')
-    .replace(/\\\//g, '/')
-    .replace(/"/g, '&quot;')
-    .trim();
-  if (!cleaned) return '';
-  if (/^https?:\/\//i.test(cleaned)) return cleaned;
-  return '';
 }
 
 function isValidCasterCandidate(name = '') {
@@ -249,14 +241,130 @@ function extractMatchListFromPayload(payload) {
   return [];
 }
 
-function isLiveMatchItem(item) {
-  return (
+function isExplicitlyFinishedItem(item, contextText = '') {
+  const statusUpper = String(
+    item?.status_code || item?.status || item?.state || item?.match_status || ''
+  ).toUpperCase();
+
+  if (
+    item?.is_finished === true ||
+    item?.finished === true ||
+    item?.ended === true ||
+    item?.is_ended === true ||
+    item?.closed === true ||
+    ['FINISHED', 'ENDED', 'FT', 'FULL_TIME', 'CLOSED', 'CANCELLED', 'CANCELED', 'EXPIRED'].includes(
+      statusUpper
+    )
+  ) {
+    return true;
+  }
+
+  const normCtx = normalizeText(contextText);
+  if (/\b(het gio|da ket thuc|ket thuc|full time)\b/.test(normCtx)) {
+    return true;
+  }
+
+  return false;
+}
+
+function isLiveMatchItem(item, contextText = '') {
+  if (isExplicitlyFinishedItem(item, contextText)) return false;
+
+  if (
     item?.is_live === true ||
     item?.live === true ||
-    ['LIVE', 'ONGOING', 'IN_PLAY', 'INPLAY'].includes(
-      String(item?.status_code || item?.status || '').toUpperCase()
+    item?.is_online === true ||
+    item?.online === true ||
+    ['LIVE', 'ONGOING', 'IN_PLAY', 'INPLAY', 'ONLINE'].includes(
+      String(item?.status_code || item?.status || item?.state || '').toUpperCase()
     )
-  );
+  ) {
+    return true;
+  }
+
+  const normCtx = normalizeText(contextText);
+  if (/\b(dang dien ra|truc tiep|live)\b/.test(normCtx) && !/sap dien ra/.test(normCtx)) {
+    return true;
+  }
+
+  return false;
+}
+
+// Chuyển chuỗi "HH:mm DD/MM" (hoặc "DD/MM") sang epoch ms theo múi giờ Việt Nam (+07:00)
+function parseHourDateToVnMs(hourDate = '', nowMs = Date.now()) {
+  const str = String(hourDate || '').trim();
+  if (!str) return null;
+
+  const vnNow = new Date(nowMs + 7 * 60 * 60 * 1000);
+  const curYear = vnNow.getUTCFullYear();
+  const curMonth = vnNow.getUTCMonth() + 1;
+  const curDay = vnNow.getUTCDate();
+
+  const fullMatch = str.match(/(\d{1,2}):(\d{2})\s+(\d{1,2})\/(\d{1,2})/);
+  if (fullMatch) {
+    const hh = Number(fullMatch[1]);
+    const mi = Number(fullMatch[2]);
+    const dd = Number(fullMatch[3]);
+    const mo = Number(fullMatch[4]);
+    if (hh > 23 || mi > 59 || dd < 1 || dd > 31 || mo < 1 || mo > 12) return null;
+
+    let year = curYear;
+    if (curMonth === 12 && mo === 1) year = curYear + 1;
+    else if (curMonth === 1 && mo === 12) year = curYear - 1;
+
+    const utcEquivalentMs = Date.UTC(year, mo - 1, dd, hh - 7, mi, 0, 0);
+    return utcEquivalentMs;
+  }
+
+  const timeOnly = str.match(/^(\d{1,2}):(\d{2})$/);
+  if (timeOnly) {
+    const hh = Number(timeOnly[1]);
+    const mi = Number(timeOnly[2]);
+    if (hh > 23 || mi > 59) return null;
+    return Date.UTC(curYear, curMonth - 1, curDay, hh - 7, mi, 0, 0);
+  }
+
+  return null;
+}
+
+// Quyết định giữ hay loại trận theo trạng thái online/thực tế của web + mốc thời gian dự phòng
+function evaluateMatchFreshness({
+  item = null,
+  hourDate = '',
+  isLive = false,
+  contextText = '',
+  hasLiveStream = false,
+  nowMs = Date.now(),
+}) {
+  if (isExplicitlyFinishedItem(item, contextText) && !hasLiveStream) {
+    return { keep: false, reason: 'ended_status_on_web' };
+  }
+
+  const matchStartMs = parseHourDateToVnMs(hourDate, nowMs);
+  if (matchStartMs !== null) {
+    const elapsedHours = (nowMs - matchStartMs) / (1000 * 60 * 60);
+
+    // Nếu trận có luồng .m3u8 sống hoặc cờ live rõ ràng, cho phép kéo dài thêm tối đa 2 giờ sau mốc quá giờ chuẩn
+    const effectivePastLimit =
+      hasLiveStream || isLive ? MAX_PAST_HOURS + 2 : MAX_PAST_HOURS;
+
+    if (elapsedHours > effectivePastLimit) {
+      return {
+        keep: false,
+        reason: `stale_past_${elapsedHours.toFixed(1)}h_limit_${effectivePastLimit}h`,
+      };
+    }
+
+    // Lọc các trận quá xa tương lai nếu không cần thiết
+    if (!isLive && !hasLiveStream && elapsedHours < -KEEP_UPCOMING_HOURS) {
+      return {
+        keep: false,
+        reason: `too_far_future_${Math.abs(elapsedHours).toFixed(1)}h`,
+      };
+    }
+  }
+
+  return { keep: true, reason: isLive || hasLiveStream ? 'online_or_fresh' : 'within_window' };
 }
 
 function composeStandardTitle({ hourDate = '', matchName = '', caster = '' }) {
@@ -333,9 +441,6 @@ function buildMetaFromApiItem(item, baseUrl) {
   const home = stripTrailingCodeAndDateFromTeam(homeRaw);
   const away = stripTrailingCodeAndDateFromTeam(awayRaw);
   const leagueTitle = cleanLabel(item?.league?.title || '');
-  const leagueLogo = sanitizeLogoUrl(
-    item?.league?.icon || item?.league?.logo || item?.league_icon || item?.league_logo || ''
-  );
 
   let matchName = '';
   if (home && away) {
@@ -369,6 +474,9 @@ function buildMetaFromApiItem(item, baseUrl) {
     constructedUrl = `${origin}/truc-tiep-${homeSlug}-vs-${awaySlug}-${id}`;
   }
 
+  const isLive = isLiveMatchItem(item);
+  const isFinished = isExplicitlyFinishedItem(item);
+
   return {
     id,
     fi,
@@ -378,12 +486,12 @@ function buildMetaFromApiItem(item, baseUrl) {
     awaySlug,
     hourDate,
     matchName,
-    leagueTitle,
-    leagueLogo,
     caster,
     casterList,
     constructedUrl,
-    isLive: isLiveMatchItem(item),
+    isLive,
+    isFinished,
+    rawItem: item,
     title: composeStandardTitle({ hourDate, matchName, caster }),
   };
 }
@@ -536,7 +644,7 @@ function resolveMatchUrlFromApiMeta(apiMeta, item, baseUrl, domLinksById) {
   return apiMeta.constructedUrl || '';
 }
 
-function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaRegistry = new Map()) {
+function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaRegistry = new Map(), nowMs = Date.now()) {
   const payloadList = Array.isArray(payloads) ? payloads : [payloads];
   const combinedItems = [];
   for (const pl of payloadList) {
@@ -547,6 +655,7 @@ function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaR
 
   const matches = [];
   const seenKeys = new Set();
+  let filteredOutCount = 0;
 
   for (let idx = 0; idx < combinedItems.length; idx++) {
     const item = combinedItems[idx];
@@ -564,7 +673,27 @@ function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaR
     const mergedHourDate = apiMeta.hourDate || domParsed?.hourDate || '';
     const mergedMatchName = apiMeta.matchName || domParsed?.matchName || '';
     const mergedCaster = domParsed?.caster || apiMeta.caster || '';
-    const mergedLeagueLogo = apiMeta.leagueLogo || sanitizeLogoUrl(domItem?.leagueLogo || '');
+    const mergedIsLive =
+      apiMeta.isLive ||
+      (domItem ? isLiveMatchItem(item, domItem.text) : false);
+
+    const freshness = evaluateMatchFreshness({
+      item,
+      hourDate: mergedHourDate,
+      isLive: mergedIsLive,
+      contextText: `${domItem?.text || ''} ${domItem?.tabName || ''}`,
+      hasLiveStream: false,
+      nowMs,
+    });
+
+    if (!freshness.keep) {
+      filteredOutCount++;
+      log(
+        'FILTER',
+        `Bỏ trận cũ/không hoạt động (${freshness.reason}): [${mergedHourDate || 'Chưa rõ giờ'}] ${mergedMatchName || id}`
+      );
+      continue;
+    }
 
     const title = composeStandardTitle({
       hourDate: mergedHourDate,
@@ -572,7 +701,7 @@ function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaR
       caster: mergedCaster,
     });
 
-    const tabName = domItem?.tabName || (apiMeta.isLive ? 'Đang Diễn Ra' : 'Sắp Diễn Ra');
+    const tabName = domItem?.tabName || (mergedIsLive ? 'Đang Diễn Ra' : 'Sắp Diễn Ra');
     const matchUrl = resolveMatchUrlFromApiMeta(apiMeta, item, baseUrl, domLinksById);
 
     const record = {
@@ -580,14 +709,13 @@ function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaR
       fi: apiMeta.fi,
       hourDate: mergedHourDate,
       matchName: mergedMatchName,
-      leagueTitle: apiMeta.leagueTitle || '',
-      leagueLogo: mergedLeagueLogo,
       casterList: apiMeta.casterList,
       streamIndex: 0,
       title,
-      isLive: apiMeta.isLive,
+      isLive: mergedIsLive,
       tabName,
       url: matchUrl || '',
+      freshnessReason: freshness.reason,
     };
 
     if (apiMeta.id) apiMetaRegistry.set(apiMeta.id, record);
@@ -599,6 +727,10 @@ function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaR
       seenKeys.add(dedupKey);
       matches.push(record);
     }
+  }
+
+  if (filteredOutCount > 0) {
+    log('INFO', `Đã lọc bỏ ${filteredOutCount} trận quá giờ lâu hoặc đã kết thúc trên web.`);
   }
 
   return matches;
@@ -617,13 +749,11 @@ function buildM3uContent(m3u8Entries, fallbackUserAgent) {
   const lines = ['#EXTM3U'];
   for (const item of sortedEntries) {
     const title = cleanLabel(item.title || '[Chưa rõ giờ] Trận bóng đá [ Chưa rõ BLV ]');
-    const logo = sanitizeLogoUrl(item.leagueLogo || '');
-    const logoAttr = logo ? ` tvg-logo="${logo}"` : '';
     const ua = item.headers?.['user-agent'] || fallbackUserAgent;
     const referer = item.headers?.referer;
     const origin = item.headers?.origin;
 
-    lines.push(`#EXTINF:-1${logoAttr} group-title="${GROUP_NAME}",${title}`);
+    lines.push(`#EXTINF:-1 group-title="${GROUP_NAME}",${title}`);
     if (ua) lines.push(`#EXTVLCOPT:http-user-agent=${ua}`);
     if (referer) lines.push(`#EXTVLCOPT:http-referrer=${referer}`);
     if (origin) lines.push(`#EXTHTTP:{"origin":"${origin}"}`);
@@ -713,18 +843,6 @@ async function collectDomMatchLinks(targetPage, baseUrl, currentTabName = '') {
         const linkText = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
         const text = cardText.length >= linkText.length ? cardText : linkText;
 
-        let leagueLogo = '';
-        const imgs = Array.from(cardEl.querySelectorAll('img[src]'));
-        for (const img of imgs) {
-          const src = (img.getAttribute('src') || '').trim();
-          if (!src) continue;
-          const low = src.toLowerCase();
-          if (low.includes('league') || low.includes('giai') || low.includes('cup')) {
-            leagueLogo = src;
-            break;
-          }
-        }
-
         let caster = '';
         const subNodes = Array.from(
           cardEl.querySelectorAll(
@@ -773,7 +891,7 @@ async function collectDomMatchLinks(targetPage, baseUrl, currentTabName = '') {
 
         if (!seen.has(fullUrl)) {
           seen.add(fullUrl);
-          items.push({ id, href: fullUrl, text, caster, leagueLogo, tabName: inferredTab });
+          items.push({ id, href: fullUrl, text, caster, tabName: inferredTab });
         }
       }
       return items;
@@ -886,21 +1004,9 @@ async function extractMatchInfoFromOpenPage(targetPage, fallbackMatch, apiMetaRe
         .trim()
         .slice(0, 1600);
 
-      let domLeagueLogo = '';
-      const imgs = Array.from(document.querySelectorAll('img[src]'));
-      for (const img of imgs) {
-        const src = (img.getAttribute('src') || '').trim();
-        if (!src) continue;
-        const low = src.toLowerCase();
-        if (low.includes('league') || low.includes('giai') || low.includes('cup')) {
-          domLeagueLogo = src;
-          break;
-        }
-      }
-
-      return { title, h1, timeEls, bodySample, domLeagueLogo };
+      return { title, h1, timeEls, bodySample };
     })
-    .catch(() => ({ title: '', h1: '', timeEls: '', bodySample: '', domLeagueLogo: '' }));
+    .catch(() => ({ title: '', h1: '', timeEls: '', bodySample: '' }));
 
   const combinedText = `${pageSnapshot.timeEls} | ${pageSnapshot.h1} | ${pageSnapshot.title} | ${pageSnapshot.bodySample}`;
   const parsed = parseInfoFromTextBlock(
@@ -925,9 +1031,8 @@ async function extractMatchInfoFromOpenPage(targetPage, fallbackMatch, apiMetaRe
     currentParts.caster ||
     parsed.caster;
 
-  const leagueLogo = sanitizeLogoUrl(
-    apiMatch?.leagueLogo || fallbackMatch?.leagueLogo || pageSnapshot.domLeagueLogo || ''
-  );
+  const isFinishedOnPage = isExplicitlyFinishedItem(null, combinedText);
+  const isLiveOnPage = isLiveMatchItem(null, combinedText);
 
   return {
     title: composeStandardTitle({
@@ -940,7 +1045,8 @@ async function extractMatchInfoFromOpenPage(targetPage, fallbackMatch, apiMetaRe
       caster: chosenCaster,
     }),
     casterList,
-    leagueLogo,
+    isFinishedOnPage,
+    isLiveOnPage,
   };
 }
 
@@ -950,7 +1056,7 @@ async function main() {
 
   log(
     'INFO',
-    `Bắt đầu chạy bot (group="${GROUP_NAME}", gắn logo giải đấu tvg-logo, BLV riêng từng luồng, xếp theo giờ - ngày). Target URL: ${TARGET_URL}`
+    `Bắt đầu chạy bot (group="${GROUP_NAME}", lọc online/trạng thái web + quá giờ ${MAX_PAST_HOURS}h). Target URL: ${TARGET_URL}`
   );
 
   const deviceConfig = devices['iPhone 14'] || {
@@ -1004,7 +1110,6 @@ async function main() {
     return {
       id: pageId || streamId || '',
       title: composeStandardTitle(parsedFromUrl),
-      leagueLogo: '',
       casterList: [],
       isLive: true,
       tabName: 'Đang Diễn Ra',
@@ -1041,14 +1146,30 @@ async function main() {
     const cleanUrl = streamUrl.trim();
     const chosenMeta = findBestMetaForStream(cleanUrl, pageUrl);
     const resolvedTitle = assignPerStreamTitle(chosenMeta, cleanUrl);
-    const resolvedLogo = sanitizeLogoUrl(chosenMeta.leagueLogo || '');
+    const parts = parseTitleParts(resolvedTitle);
+
+    const freshness = evaluateMatchFreshness({
+      item: chosenMeta?.rawItem || null,
+      hourDate: parts.hourDate || chosenMeta?.hourDate || '',
+      isLive: Boolean(chosenMeta?.isLive),
+      contextText: '',
+      hasLiveStream: true,
+      nowMs: Date.now(),
+    });
+
+    if (!freshness.keep) {
+      log(
+        'FILTER',
+        `Bỏ qua luồng .m3u8 của trận đã quá cũ (${freshness.reason}): [${resolvedTitle}] ${cleanUrl}`
+      );
+      return;
+    }
 
     if (!m3u8ByUrl.has(cleanUrl)) {
       m3u8ByUrl.set(cleanUrl, {
         matchId: chosenMeta.id || '',
         title: resolvedTitle,
-        leagueLogo: resolvedLogo,
-        isLive: Boolean(chosenMeta.isLive),
+        isLive: true,
         tabName: chosenMeta.tabName || 'Đang Diễn Ra',
         matchPageUrl: chosenMeta.url || pageUrl || TARGET_URL,
         url: cleanUrl,
@@ -1071,7 +1192,6 @@ async function main() {
             ? resParts.caster
             : exParts.caster,
       });
-      existing.leagueLogo = sanitizeLogoUrl(existing.leagueLogo || resolvedLogo);
       existing.matchId = chosenMeta.id || existing.matchId;
     }
   };
@@ -1208,11 +1328,13 @@ async function main() {
       ...apiPayloads,
     ];
 
+    const runNowMs = Date.now();
     let matchesToVisit = buildAllMatchList(
       payloadsForMatches,
       TARGET_URL,
       domLinksById,
-      apiMetaRegistry
+      apiMetaRegistry,
+      runNowMs
     );
 
     const seenUrls = new Set(matchesToVisit.map((m) => m.url).filter(Boolean));
@@ -1220,21 +1342,41 @@ async function main() {
       const d = allDomItems[i];
       if (seenUrls.has(d.href)) continue;
       if (/truc-tiep|match|live|bong-da/i.test(d.href) || /\bvs\b/i.test(d.text)) {
-        seenUrls.add(d.href);
         const apiMatch = d.id ? apiMetaRegistry.get(d.id) : null;
         const parsed = parseInfoFromTextBlock(d.text, d.href, d.caster, d.tabName);
         const apiParts = parseTitleParts(apiMatch?.title || '');
+        const mergedHourDate = apiParts.hourDate || parsed.hourDate;
+        const mergedIsLive = apiMatch ? apiMatch.isLive : isLiveMatchItem(null, d.text);
+
+        const domFreshness = evaluateMatchFreshness({
+          item: apiMatch?.rawItem || null,
+          hourDate: mergedHourDate,
+          isLive: mergedIsLive,
+          contextText: `${d.text} ${d.tabName}`,
+          hasLiveStream: false,
+          nowMs: runNowMs,
+        });
+
+        if (!domFreshness.keep) {
+          log(
+            'FILTER',
+            `Bỏ link DOM cũ/kết thúc (${domFreshness.reason}): ${d.text.slice(0, 80)}`
+          );
+          continue;
+        }
+
+        seenUrls.add(d.href);
         matchesToVisit.push({
           id: d.id || `dom-${i + 1}`,
+          hourDate: mergedHourDate,
           title: composeStandardTitle({
-            hourDate: apiParts.hourDate || parsed.hourDate,
+            hourDate: mergedHourDate,
             matchName: apiParts.matchName || parsed.matchName,
             caster: apiParts.caster || parsed.caster,
           }),
-          leagueLogo: sanitizeLogoUrl(apiMatch?.leagueLogo || d.leagueLogo || ''),
           casterList: apiMatch?.casterList || (parsed.caster ? [parsed.caster] : []),
           url: d.href,
-          isLive: apiMatch ? apiMatch.isLive : !parsed.isUpcoming,
+          isLive: mergedIsLive,
           tabName: d.tabName || 'Đang Diễn Ra',
         });
       }
@@ -1246,7 +1388,7 @@ async function main() {
       if (m.url && !apiMetaRegistry.has(m.url)) apiMetaRegistry.set(m.url, m);
     }
 
-    log('INFO', `Tổng số trận sẽ mở để dò thông tin và bắt .m3u8: ${matchesToVisit.length}`);
+    log('INFO', `Tổng số trận hợp lệ sẽ mở để dò thông tin và bắt .m3u8: ${matchesToVisit.length}`);
 
     for (const match of matchesToVisit) {
       if (isDeadlineReached()) {
@@ -1268,7 +1410,6 @@ async function main() {
         );
         activeMatch.title = refined.title;
         activeMatch.casterList = refined.casterList;
-        activeMatch.leagueLogo = refined.leagueLogo;
         if (match.id) apiMetaRegistry.set(match.id, { ...activeMatch });
         await fastInteractPlayer(page);
       } catch (err) {
@@ -1279,7 +1420,6 @@ async function main() {
       scannedMatchesLog.push({
         id: match.id,
         title: activeMatch.title,
-        leagueLogo: activeMatch.leagueLogo || '',
         tabName: match.tabName,
         isLive: match.isLive,
         url: match.url,
@@ -1309,7 +1449,7 @@ async function main() {
 
   log('SUMMARY', `Hoàn tất: bắt được ${m3u8Entries.length} luồng .m3u8 thật.`);
   for (const st of m3u8Entries) {
-    log('M3U8_ITEM', `  - ${st.title} (${st.leagueLogo || 'no-logo'}) -> ${st.url}`);
+    log('M3U8_ITEM', `  - ${st.title} -> ${st.url}`);
   }
 
   const outputDir = path.resolve('output');
@@ -1321,7 +1461,8 @@ async function main() {
     targetUrl: TARGET_URL,
     liveJsonUrl: LIVE_JSON_URL,
     groupName: GROUP_NAME,
-    filterMode: 'league_logo_per_stream_blv_sorted_by_time_date',
+    maxPastHours: MAX_PAST_HOURS,
+    filterMode: 'online_status_plus_past_hour_fallback_sorted_by_time_date',
     m3u8StreamCount: m3u8Entries.length,
     apiCount: apiEndpoints.length,
     iframeCount: iframes.length,
