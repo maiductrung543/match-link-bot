@@ -25,6 +25,9 @@ const PLAYER_SELECTORS = [
   '[class*="play"]',
 ];
 
+const NON_MATCH_PATH_REGEX =
+  /\/(?:tin-bong-da|livescore|nhan-dinh|ket-qua|lich-thi-dau|bang-xep-hang|bxh|top-nha-cai|rap-phim|chat-box|thong-so|trang-chu)(?:\/|$|\?)/i;
+
 const NON_CASTER_WORDS = new Set([
   'live',
   'hot',
@@ -98,6 +101,27 @@ function sanitizeLogoUrl(rawUrl = '') {
   if (!cleaned) return '';
   if (/^https?:\/\//i.test(cleaned)) return cleaned;
   return '';
+}
+
+function isLikelyMatchUrl(rawUrl = '', cardText = '') {
+  const str = String(rawUrl || '').trim();
+  if (!str) return false;
+  if (NON_MATCH_PATH_REGEX.test(str)) return false;
+
+  try {
+    const u = new URL(str);
+    if (NON_MATCH_PATH_REGEX.test(u.pathname)) return false;
+    const pathClean = u.pathname.replace(/\/+$/, '');
+    if (!pathClean || pathClean === '/') return false;
+    if (/truc-tiep|match|stream|fixture|event/i.test(pathClean)) return true;
+    if (/[-/]\d{5,}$/.test(pathClean) || /[-/][a-f0-9]{12,}$/i.test(pathClean)) return true;
+    if (/\bvs\b/i.test(cardText) && pathClean.split('/').filter(Boolean).length >= 1) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
 }
 
 function isValidCasterCandidate(name = '') {
@@ -685,8 +709,12 @@ function resolveMatchUrlFromApiMeta(apiMeta, item, baseUrl, domLinksById) {
     '';
   if (typeof rawUrl === 'string' && rawUrl.trim() && !isM3u8Url(rawUrl)) {
     const trimmed = rawUrl.trim();
-    if (trimmed.startsWith('http')) return trimmed;
-    return `${origin}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+    const resolved = trimmed.startsWith('http')
+      ? trimmed
+      : `${origin}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+    if (isLikelyMatchUrl(resolved, apiMeta.matchName)) {
+      return resolved;
+    }
   }
 
   if (apiMeta.id && domLinksById.has(apiMeta.id)) {
@@ -792,7 +820,9 @@ function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaR
     if (apiMeta.fi) apiMetaRegistry.set(apiMeta.fi, record);
     if (matchUrl) apiMetaRegistry.set(matchUrl, record);
 
-    const dedupKey = `${id}|${matchUrl}|${idx}`;
+    const dedupKey = apiMeta.id
+      ? `id:${apiMeta.id}`
+      : `meta:${normalizeText(mergedMatchName)}|${mergedHourDate}|${matchUrl}`;
     if (!seenKeys.has(dedupKey)) {
       seenKeys.add(dedupKey);
       matches.push(record);
@@ -872,7 +902,8 @@ async function fetchLiveJsonFast(context, url) {
 async function collectDomMatchLinks(targetPage, baseUrl, currentTabName = '') {
   const origin = new URL(baseUrl).origin;
   return await targetPage.evaluate(
-    ({ originStr, tabLabel }) => {
+    ({ originStr, tabLabel, nonMatchPatternStr }) => {
+      const nonMatchRegex = new RegExp(nonMatchPatternStr, 'i');
       const anchors = Array.from(document.querySelectorAll('a[href]'));
       const items = [];
       const seen = new Set();
@@ -881,6 +912,7 @@ async function collectDomMatchLinks(targetPage, baseUrl, currentTabName = '') {
         const rawHref = (a.getAttribute('href') || '').trim();
         if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) continue;
         if (/\.m3u8(\?|$)/i.test(rawHref)) continue;
+        if (nonMatchRegex.test(rawHref)) continue;
 
         let fullUrl = '';
         try {
@@ -891,7 +923,9 @@ async function collectDomMatchLinks(targetPage, baseUrl, currentTabName = '') {
 
         const u = new URL(fullUrl);
         if (u.origin !== originStr) continue;
-        if (u.pathname === '/' || u.pathname.length < 3) continue;
+        if (nonMatchRegex.test(u.pathname)) continue;
+        const pathClean = u.pathname.replace(/\/+$/, '');
+        if (!pathClean || pathClean === '/') continue;
 
         const cardEl =
           a.closest('[class*="match"], [class*="card"], [class*="item"], li, tr, article') || a;
@@ -900,6 +934,13 @@ async function collectDomMatchLinks(targetPage, baseUrl, currentTabName = '') {
           .trim();
         const linkText = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
         const text = cardText.length >= linkText.length ? cardText : linkText;
+
+        const hasMatchHint =
+          /truc-tiep|match|stream|fixture|event/i.test(pathClean) ||
+          /[-/]\d{5,}$/.test(pathClean) ||
+          /[-/][a-f0-9]{12,}$/i.test(pathClean) ||
+          /\bvs\b/i.test(text);
+        if (!hasMatchHint) continue;
 
         let leagueLogo = '';
         const imgs = Array.from(cardEl.querySelectorAll('img[src]'));
@@ -966,7 +1007,11 @@ async function collectDomMatchLinks(targetPage, baseUrl, currentTabName = '') {
       }
       return items;
     },
-    { originStr: origin, tabLabel: currentTabName }
+    {
+      originStr: origin,
+      tabLabel: currentTabName,
+      nonMatchPatternStr: NON_MATCH_PATH_REGEX.source,
+    }
   );
 }
 
@@ -1144,7 +1189,7 @@ async function main() {
 
   log(
     'INFO',
-    `Bắt đầu chạy bot tối ưu tốc độ + khớp BLV từng luồng (group="${GROUP_NAME}", lọc quá giờ ${MAX_PAST_HOURS}h). Target URL: ${TARGET_URL}`
+    `Bắt đầu chạy bot lọc sạch trang phụ + chống trùng trận (group="${GROUP_NAME}", lọc quá giờ ${MAX_PAST_HOURS}h). Target URL: ${TARGET_URL}`
   );
 
   const deviceConfig = devices['iPhone 14'] || {
@@ -1524,54 +1569,78 @@ async function main() {
     );
 
     const seenUrls = new Set(matchesToVisit.map((m) => m.url).filter(Boolean));
+    const seenDomMatchKeys = new Set(
+      matchesToVisit.map((m) =>
+        m.id
+          ? `id:${m.id}`
+          : `title:${normalizeText(parseTitleParts(m.title).matchName)}|${m.hourDate || ''}`
+      )
+    );
+
     for (let i = 0; i < allDomItems.length; i++) {
       const d = allDomItems[i];
-      if (seenUrls.has(d.href)) continue;
-      if (/truc-tiep|match|live|bong-da/i.test(d.href) || /\bvs\b/i.test(d.text)) {
-        const apiMatch = d.id ? apiMetaRegistry.get(d.id) : null;
-        const parsed = parseInfoFromTextBlock(d.text, d.href, d.caster, d.tabName);
-        const apiParts = parseTitleParts(apiMatch?.title || '');
-        const mergedHourDate = apiParts.hourDate || parsed.hourDate;
-        const mergedIsLive = apiMatch ? apiMatch.isLive : isLiveMatchItem(null, d.text);
+      if (!d.href || seenUrls.has(d.href)) continue;
+      if (!isLikelyMatchUrl(d.href, d.text)) continue;
 
-        const domFreshness = evaluateMatchFreshness({
-          item: apiMatch?.rawItem || null,
-          hourDate: mergedHourDate,
-          isLive: mergedIsLive,
-          contextText: `${d.text} ${d.tabName}`,
-          hasLiveStream: false,
-          nowMs: runNowMs,
-        });
+      const apiMatch = d.id ? apiMetaRegistry.get(d.id) : null;
+      const parsed = parseInfoFromTextBlock(d.text, d.href, d.caster, d.tabName);
+      const apiParts = parseTitleParts(apiMatch?.title || '');
+      const mergedHourDate = apiParts.hourDate || parsed.hourDate;
+      const mergedMatchName = apiParts.matchName || parsed.matchName;
+      const mergedIsLive = apiMatch ? apiMatch.isLive : isLiveMatchItem(null, d.text);
 
-        if (!domFreshness.keep) {
-          log(
-            'FILTER',
-            `Bỏ link DOM cũ/kết thúc (${domFreshness.reason}): ${d.text.slice(0, 80)}`
-          );
-          continue;
-        }
+      const domMatchKey = d.id
+        ? `id:${d.id}`
+        : `title:${normalizeText(mergedMatchName)}|${mergedHourDate}`;
+      if (seenDomMatchKeys.has(domMatchKey)) continue;
 
-        seenUrls.add(d.href);
-        matchesToVisit.push({
-          id: d.id || `dom-${i + 1}`,
-          hourDate: mergedHourDate,
-          title: composeStandardTitle({
-            hourDate: mergedHourDate,
-            matchName: apiParts.matchName || parsed.matchName,
-            caster: apiParts.caster || parsed.caster,
-          }),
-          leagueLogo: sanitizeLogoUrl(apiMatch?.leagueLogo || d.leagueLogo || ''),
-          casterList: apiMatch?.casterList || (parsed.caster ? [parsed.caster] : []),
-          streamCasterMap: apiMatch?.streamCasterMap || new Map(),
-          url: d.href,
-          isLive: mergedIsLive,
-          tabName: d.tabName || 'Đang Diễn Ra',
-        });
+      const domFreshness = evaluateMatchFreshness({
+        item: apiMatch?.rawItem || null,
+        hourDate: mergedHourDate,
+        isLive: mergedIsLive,
+        contextText: `${d.text} ${d.tabName}`,
+        hasLiveStream: false,
+        nowMs: runNowMs,
+      });
+
+      if (!domFreshness.keep) {
+        log(
+          'FILTER',
+          `Bỏ link DOM cũ/kết thúc (${domFreshness.reason}): ${d.text.slice(0, 80)}`
+        );
+        continue;
       }
+
+      seenUrls.add(d.href);
+      seenDomMatchKeys.add(domMatchKey);
+      matchesToVisit.push({
+        id: d.id || `dom-${i + 1}`,
+        hourDate: mergedHourDate,
+        title: composeStandardTitle({
+          hourDate: mergedHourDate,
+          matchName: mergedMatchName,
+          caster: apiParts.caster || parsed.caster,
+        }),
+        leagueLogo: sanitizeLogoUrl(apiMatch?.leagueLogo || d.leagueLogo || ''),
+        casterList: apiMatch?.casterList || (parsed.caster ? [parsed.caster] : []),
+        streamCasterMap: apiMatch?.streamCasterMap || new Map(),
+        url: d.href,
+        isLive: mergedIsLive,
+        tabName: d.tabName || 'Đang Diễn Ra',
+      });
     }
 
+    const finalDedupKeys = new Set();
     matchesToVisit = matchesToVisit
-      .filter((m) => Boolean(m.url))
+      .filter((m) => {
+        if (!m.url || !isLikelyMatchUrl(m.url, m.title)) return false;
+        const k = m.id
+          ? `id:${m.id}`
+          : `title:${normalizeText(parseTitleParts(m.title).matchName)}|${m.hourDate || ''}`;
+        if (finalDedupKeys.has(k)) return false;
+        finalDedupKeys.add(k);
+        return true;
+      })
       .sort((a, b) => {
         if (a.isLive !== b.isLive) return a.isLive ? -1 : 1;
         const aKey = getSortTimestampFromHourDate(a.hourDate || '');
@@ -1664,7 +1733,7 @@ async function main() {
     liveJsonUrl: LIVE_JSON_URL,
     groupName: GROUP_NAME,
     maxPastHours: MAX_PAST_HOURS,
-    filterMode: 'fast_priority_live_plus_per_stream_blv_mapping_sorted_by_time_date',
+    filterMode: 'clean_match_url_deduped_plus_per_stream_blv_sorted_by_time_date',
     m3u8StreamCount: m3u8Entries.length,
     apiCount: apiEndpoints.length,
     iframeCount: iframes.length,
