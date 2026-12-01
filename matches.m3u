@@ -1,14 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://cdn.keobongvip.digital/images/basketball-leagues/cc5f8e2acbc7e8151754c48970f9f1e6.png" group-title="Giờ Vàng TV",[07:00 01/12] Charlotte Hornets vs Washington Wizards [ CầY ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.baby/
-#EXTHTTP:{"origin":"https://giovang.baby"}
-https://pzhgifbkllliv.vcdn.cloud/1795972436_hd/1795972436_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://cdn.keobongvip.digital/images/basketball-leagues/cc5f8e2acbc7e8151754c48970f9f1e6.png" group-title="Giờ Vàng TV",[07:00 01/12] Detroit Pistons vs Denver Nuggets [ CậN ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.baby/
-#EXTHTTP:{"origin":"https://giovang.baby"}
-https://pzhgifbkllliv.vcdn.cloud/1796082540_hd/1796082540_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://cdn.keobongvip.digital/images/basketball-leagues/cc5f8e2acbc7e8151754c48970f9f1e6.png" group-title="Giờ Vàng TV",[07:30 01/12] Brooklyn Nets vs Oklahoma City Thunder [ Nem ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
@@ -84,3 +74,18 @@ https://pzhgifbkllliv.vcdn.cloud/1795977809_hd/1795977809_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795975693_hd/1795975693_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/world-cup-u17.png" group-title="Giờ Vàng TV",[22:30 01/12] U17 Venezuela vs Algeria U17 [ Teo ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.baby/
+#EXTHTTP:{"origin":"https://giovang.baby"}
+https://pzhgifbkllliv.vcdn.cloud/1795977872_hd/1795977872_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/cup-quoc-gia-duc.jpg" group-title="Giờ Vàng TV",[00:00 02/12] Holstein Kiel vs Koln [ Sup ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.baby/
+#EXTHTTP:{"origin":"https://giovang.baby"}
+https://pzhgifbkllliv.vcdn.cloud/1796006431_hd/1796006431_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/cup-quoc-gia-duc.jpg" group-title="Giờ Vàng TV",[00:00 02/12] VfB Stuttgart vs Dynamo Dresden [ Ngong ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.baby/
+#EXTHTTP:{"origin":"https://giovang.baby"}
+https://pzhgifbkllliv.vcdn.cloud/1796006466_hd/1796006466_hd@720p.m3u8
