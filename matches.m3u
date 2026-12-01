@@ -1,9 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaWaIyxG_EIe7F0FDQgl5G3l3a7L2PVKk3ESX4ksyurA&s=10" group-title="Giờ Vàng TV",[13:00 01/12] PGL Major Stage 2 vs Swiss Round 5 [ Mickey ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.baby/
-#EXTHTTP:{"origin":"https://giovang.baby"}
-https://pzhgifbkllliv.vcdn.cloud/1795972743_hd/1795972743_hd@720p.m3u8
 #EXTINF:-1 group-title="Giờ Vàng TV",[17:00 01/12] Hungkuk Nữ vs Hyundai E&C Hillstate Nữ [ ChồN ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
@@ -54,6 +49,11 @@ https://pzhgifbkllliv.vcdn.cloud/1796097922_hd/1796097922_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1795977809_hd/1795977809_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/world-cup-u17.png" group-title="Giờ Vàng TV",[20:30 01/12] Serbia U17 vs China U17 [ Fin ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.baby/
+#EXTHTTP:{"origin":"https://giovang.baby"}
+https://pzhgifbkllliv.vcdn.cloud/1796124798_hd/1796124798_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/world-cup-u17.png" group-title="Giờ Vàng TV",[21:30 01/12] Greece U17 vs Ecuador U17 [ Bee ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
