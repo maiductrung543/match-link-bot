@@ -1,9 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://cdn.keobongvip.digital/images/basketball-leagues/cc5f8e2acbc7e8151754c48970f9f1e6.png" group-title="Giờ Vàng TV",[07:30 02/12] Miami Heat vs Atlanta Hawks [ Ben ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.baby/
-#EXTHTTP:{"origin":"https://giovang.baby"}
-https://pzhgifbkllliv.vcdn.cloud/1796100288_hd/1796100288_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://cdn.keobongvip.digital/images/basketball-leagues/cc5f8e2acbc7e8151754c48970f9f1e6.png" group-title="Giờ Vàng TV",[08:00 02/12] Chicago Bulls vs New York Knicks [ CầY ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
@@ -94,12 +89,12 @@ https://pzhgifbkllliv.vcdn.cloud/1796111889_hd/1796111889_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1796006759_hd/1796006759_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[02:30 03/12] Chelsea FC vs Crystal Palace [ ChồN ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-tay-ban-nha.png" group-title="Giờ Vàng TV",[01:00 03/12] Real Sociedad vs Real Madrid [ Mason ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://net88.singles/?a=9fe21cc08059d8521b6edecc00dac239&utm_campaign=cpd&utm_source=giovangtv&utm_medium=middlebanner1-na-banner&referrer_domain=giovang.baby
-#EXTHTTP:{"origin":"https://net88.singles"}
-https://bintu-h5live-secure.nanocosmos.de/h5live/authhttp/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[02:30 03/12] Chelsea FC vs Crystal Palace [ Leo ]
+#EXTVLCOPT:http-referrer=https://giovang.baby/
+#EXTHTTP:{"origin":"https://giovang.baby"}
+https://pzhgifbkllliv.vcdn.cloud/1796007248_hd/1796007248_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[02:30 03/12] Chelsea FC vs Crystal Palace [ ChồN ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
