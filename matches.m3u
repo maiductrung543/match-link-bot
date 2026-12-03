@@ -1,14 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNtpNPj5thjkRsjln1cLrkSbCm_3NUBM40R_Hw-yMiEg&s=10" group-title="Giờ Vàng TV",[11:00 03/12] PGL Major Stage 3 vs Swiss Round 2-Stream A [ Mickey ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.baby/
-#EXTHTTP:{"origin":"https://giovang.baby"}
-https://pzhgifbkllliv.vcdn.cloud/1796230252_hd/1796230252_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNtpNPj5thjkRsjln1cLrkSbCm_3NUBM40R_Hw-yMiEg&s=10" group-title="Giờ Vàng TV",[11:00 03/12] PGL Major Stage 3 vs Swiss Round 2-Stream B [ Nem ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.baby/
-#EXTHTTP:{"origin":"https://giovang.baby"}
-https://pzhgifbkllliv.vcdn.cloud/1796230381_hd/1796230381_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqN-agol8JDk7jL6bZJ6is0-7Uo4pihbfZVYktNmhryg&s=10" group-title="Giờ Vàng TV",[14:30 03/12] MMA - MMA Đại hội thể thao toàn quốc 2026 [ Cú ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
@@ -29,7 +19,7 @@ https://pzhgifbkllliv.vcdn.cloud/1796278091_hd/1796278091_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1796278986_hd/1796278986_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/afc-cup.png" group-title="Giờ Vàng TV",[17:00 03/12] FC Machida Zelvia vs Tampines Rovers FC [ Ty ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/afc-cup.png" group-title="Giờ Vàng TV",[17:00 03/12] FC Machida Zelvia vs Tampines Rovers FC [ Tỵ ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
@@ -39,7 +29,7 @@ https://pzhgifbkllliv.vcdn.cloud/1796278168_hd/1796278168_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
 https://pzhgifbkllliv.vcdn.cloud/1796279038_hd/1796279038_hd@720p.m3u8
-#EXTINF:-1 group-title="Giờ Vàng TV",[17:00 03/12] GS Caltex Nữ vs IBK Nữ [ Sun ]
+#EXTINF:-1 group-title="Giờ Vàng TV",[17:00 03/12] GS Caltex Nữ vs IBK Nữ [ SúN ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.baby/
 #EXTHTTP:{"origin":"https://giovang.baby"}
