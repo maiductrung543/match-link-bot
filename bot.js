@@ -22,13 +22,13 @@ const LIVE_JSON_URL =
   FILE_CFG.liveJsonUrl ||
   'https://live-api.keonhacaitp.one/storage/livestream/live.json';
 
-const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || FILE_CFG.maxMatches || 40);
-const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || FILE_CFG.maxRuntimeMs || 180000);
-const GOTO_TIMEOUT_MS = Number(process.env.GOTO_TIMEOUT_MS || FILE_CFG.gotoTimeoutMs || 12000);
-const SETTLE_WAIT_MS = Number(process.env.SETTLE_WAIT_MS || FILE_CFG.settleWaitMs || 1200);
-const MAX_PAST_HOURS = Number(process.env.MAX_PAST_HOURS || FILE_CFG.maxPastHours || 3.5);
+const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || FILE_CFG.maxMatches || 80);
+const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || FILE_CFG.maxRuntimeMs || 300000);
+const GOTO_TIMEOUT_MS = Number(process.env.GOTO_TIMEOUT_MS || FILE_CFG.gotoTimeoutMs || 15000);
+const SETTLE_WAIT_MS = Number(process.env.SETTLE_WAIT_MS || FILE_CFG.settleWaitMs || 1800);
+const MAX_PAST_HOURS = Number(process.env.MAX_PAST_HOURS || FILE_CFG.maxPastHours || 5.5);
 const KEEP_UPCOMING_HOURS = Number(
-  process.env.KEEP_UPCOMING_HOURS || FILE_CFG.keepUpcomingHours || 18
+  process.env.KEEP_UPCOMING_HOURS || FILE_CFG.keepUpcomingHours || 24
 );
 
 const GROUP_NAME = process.env.M3U_GROUP_NAME || FILE_CFG.groupName || 'Giờ Vàng TV';
@@ -1489,7 +1489,7 @@ async function main() {
       const count = await targetPage.locator(pSel).count().catch(() => 0);
       if (count > 0) {
         await loc.click({ timeout: 900, force: true }).catch(() => {});
-        await targetPage.waitForTimeout(350);
+        await targetPage.waitForTimeout(450);
       }
     }
 
@@ -1532,6 +1532,22 @@ async function main() {
 
     if (activeMatch) {
       delete activeMatch.selectedCasterOverride;
+    }
+  }
+
+  async function gotoMatchWithRetry(targetPage, url, matchTitle) {
+    try {
+      await targetPage.goto(url, { waitUntil: 'domcontentloaded', timeout: GOTO_TIMEOUT_MS });
+      await targetPage.waitForTimeout(SETTLE_WAIT_MS);
+      return true;
+    } catch (firstErr) {
+      log('WARN', `Timeout/lỗi lần 1 khi mở "${matchTitle}", thử lại: ${firstErr.message}`);
+      await targetPage.goto(url, {
+        waitUntil: 'commit',
+        timeout: Math.min(GOTO_TIMEOUT_MS + 5000, 22000),
+      });
+      await targetPage.waitForTimeout(SETTLE_WAIT_MS + 700);
+      return true;
     }
   }
 
@@ -1684,8 +1700,7 @@ async function main() {
 
       log('MATCH', `[${match.tabName}] Đang mở: "${match.title}" -> ${match.url}`);
       try {
-        await page.goto(match.url, { waitUntil: 'domcontentloaded', timeout: GOTO_TIMEOUT_MS });
-        await page.waitForTimeout(SETTLE_WAIT_MS);
+        await gotoMatchWithRetry(page, match.url, match.title);
         const refined = await extractMatchInfoFromOpenPage(
           page,
           activeMatch,
