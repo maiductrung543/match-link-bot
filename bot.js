@@ -22,8 +22,8 @@ const LIVE_JSON_URL =
   FILE_CFG.liveJsonUrl ||
   'https://live-api.keonhacaitp.one/storage/livestream/live.json';
 
-const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || FILE_CFG.maxMatches || 40);
-const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || FILE_CFG.maxRuntimeMs || 240000);
+const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || FILE_CFG.maxMatches || 80);
+const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || FILE_CFG.maxRuntimeMs || 480000);
 const GOTO_TIMEOUT_MS = Number(process.env.GOTO_TIMEOUT_MS || FILE_CFG.gotoTimeoutMs || 25000);
 const SETTLE_WAIT_MS = Number(process.env.SETTLE_WAIT_MS || FILE_CFG.settleWaitMs || 2000);
 const MAX_PAST_HOURS = Number(process.env.MAX_PAST_HOURS || FILE_CFG.maxPastHours || 3.5);
@@ -44,109 +44,6 @@ const PLAYER_SELECTORS = [
 
 const NON_MATCH_PATH_REGEX =
   /\/(?:tin-bong-da|livescore|nhan-dinh|ket-qua|lich-thi-dau|bang-xep-hang|bxh|top-nha-cai|rap-phim|chat-box|thong-so|trang-chu)(?:\/|$|\?)/i;
-
-const NON_FOOTBALL_WORDS = [
-  'nfl',
-  'american football',
-  'bong bau duc',
-  'chiefs',
-  'kansas city chiefs',
-  'rams',
-  'los angeles rams',
-  '49ers',
-  'cowboys',
-  'eagles',
-  'bills',
-  'ravens',
-  'bengals',
-  'dolphins',
-  'packers',
-  'lions',
-  'vikings',
-  'steelers',
-  'bong ro',
-  'basketball',
-  'nba',
-  'pba',
-  'vo thuat',
-  'mma',
-  'ufc',
-  'boxing',
-  'quyen anh',
-  'esport',
-  'e-sport',
-  'lol',
-  'lien minh huyen thoai',
-  'dota',
-  'cs2',
-  'csgo',
-  'valorant',
-  'pubg',
-  'tennis',
-  'quan vot',
-  'cau long',
-  'badminton',
-  'bong chuyen',
-  'volleyball',
-  'bong ban',
-  'ping pong',
-  'dua xe',
-  'f1',
-  'motogp',
-  'snooker',
-  'bida',
-  'pool',
-];
-
-const FOOTBALL_HINTS = [
-  'bong da',
-  'football',
-  'soccer',
-  'afc',
-  'v-league',
-  'vleague',
-  'premier league',
-  'la liga',
-  'serie a',
-  'bundesliga',
-  'ligue 1',
-  'champions league',
-  'europa league',
-  'world cup',
-  'euro',
-  'aff',
-  'sea games',
-  'u17',
-  'u19',
-  'u20',
-  'u21',
-  'u22',
-  'u23',
-  'fc',
-  'sc',
-  'cf',
-  'united',
-  'city',
-  'athletic',
-  'atletico',
-  'real madrid',
-  'barcelona',
-  'arsenal',
-  'chelsea',
-  'liverpool',
-  'tottenham',
-  'milan',
-  'inter',
-  'juventus',
-  'napoli',
-  'bayern',
-  'dortmund',
-  'psg',
-  'hiep',
-  'phut',
-  'ft',
-  'ht',
-];
 
 const NON_CASTER_WORDS = new Set([
   'live',
@@ -221,62 +118,6 @@ function sanitizeLogoUrl(rawUrl = '') {
   if (!cleaned) return '';
   if (/^https?:\/\//i.test(cleaned)) return cleaned;
   return '';
-}
-
-function isFootballItem(item = null, contextText = '') {
-  const sportRaw = String(
-    item?.sport ||
-      item?.sport_type ||
-      item?.sport_name ||
-      item?.category ||
-      item?.category_name ||
-      item?.type ||
-      item?.league?.sport ||
-      item?.league?.type ||
-      ''
-  ).trim();
-
-  const sportNorm = normalizeText(sportRaw);
-  if (sportNorm) {
-    if (NON_FOOTBALL_WORDS.some((w) => sportNorm.includes(w))) {
-      return false;
-    }
-    if (
-      sportNorm.includes('bong da') ||
-      sportNorm.includes('football') ||
-      sportNorm.includes('soccer')
-    ) {
-      return true;
-    }
-  }
-
-  const combinedNorm = normalizeText(
-    `${contextText} ${item?.league?.title || ''} ${item?.teams?.home?.name || ''} ${item?.teams?.away?.name || ''} ${item?.title || ''}`
-  );
-
-  if (!combinedNorm) return false;
-
-  if (
-    NON_FOOTBALL_WORDS.some((w) =>
-      new RegExp(`(?:^|\\b)${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\b|$)`, 'i').test(
-        combinedNorm
-      )
-    )
-  ) {
-    return false;
-  }
-
-  if (
-    FOOTBALL_HINTS.some((h) =>
-      new RegExp(`(?:^|\\b)${h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\b|$)`, 'i').test(
-        combinedNorm
-      )
-    )
-  ) {
-    return true;
-  }
-
-  return false;
 }
 
 function isLikelyMatchUrl(rawUrl = '', cardText = '') {
@@ -926,7 +767,6 @@ function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaR
   const matches = [];
   const seenKeys = new Set();
   let filteredOutCount = 0;
-  let nonFootballCount = 0;
 
   for (let idx = 0; idx < combinedItems.length; idx++) {
     const item = combinedItems[idx];
@@ -948,16 +788,6 @@ function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaR
     const mergedIsLive =
       apiMeta.isLive ||
       (domItem ? isLiveMatchItem(item, domItem.text) : false);
-
-    const contextCombined = `${domItem?.text || ''} ${domItem?.tabName || ''} ${mergedMatchName} ${apiMeta.leagueTitle}`;
-    if (!isFootballItem(item, contextCombined)) {
-      nonFootballCount++;
-      log(
-        'FILTER_SPORT',
-        `Bỏ mục không phải bóng đá: [${mergedHourDate || 'Chưa rõ giờ'}] ${mergedMatchName || id}`
-      );
-      continue;
-    }
 
     const freshness = evaluateMatchFreshness({
       item,
@@ -1017,9 +847,6 @@ function buildAllMatchList(payloads, baseUrl, domLinksById = new Map(), apiMetaR
     }
   }
 
-  if (nonFootballCount > 0) {
-    log('INFO', `Đã lọc bỏ ${nonFootballCount} mục không thuộc Bóng Đá.`);
-  }
   if (filteredOutCount > 0) {
     log('INFO', `Đã lọc bỏ ${filteredOutCount} trận quá giờ lâu hoặc đã kết thúc trên web.`);
   }
@@ -1249,9 +1076,9 @@ async function scrollAndCollectTabMatches(targetPage, baseUrl, tabLabel) {
     await targetPage.waitForTimeout(800);
   }
 
-  for (let step = 0; step < 2; step++) {
+  for (let step = 0; step < 5; step++) {
     if (step > 0) {
-      await targetPage.evaluate(() => window.scrollBy(0, 1200)).catch(() => {});
+      await targetPage.evaluate(() => window.scrollBy(0, 1400)).catch(() => {});
       await targetPage.waitForTimeout(500);
     }
     const batch = await collectDomMatchLinks(targetPage, baseUrl, tabLabel);
@@ -1423,7 +1250,7 @@ async function main() {
 
   log(
     'INFO',
-    `Bắt đầu chạy bot CHỈ BÓNG ĐÁ (timeout=${GOTO_TIMEOUT_MS}ms, lọc quá giờ ${MAX_PAST_HOURS}h). Target URL: ${TARGET_URL}`
+    `Bắt đầu chạy bot BÓNG ĐÁ (maxMatches=${MAX_MATCHES_TO_VISIT}, timeout=${GOTO_TIMEOUT_MS}ms, lọc quá giờ ${MAX_PAST_HOURS}h). Target URL: ${TARGET_URL}`
   );
 
   const deviceConfig = devices['iPhone 14'] || {
@@ -1557,11 +1384,6 @@ async function main() {
     const chosenMeta = findBestMetaForStream(cleanUrl, pageUrl, snapshotMatch);
     const parts = parseTitleParts(chosenMeta.title);
     const resolvedLogo = sanitizeLogoUrl(chosenMeta.leagueLogo || '');
-
-    if (!isFootballItem(chosenMeta?.rawItem || null, `${chosenMeta.title || ''} ${pageUrl}`)) {
-      log('FILTER_SPORT', `Bỏ qua luồng .m3u8 không thuộc bóng đá: [${chosenMeta.title}] ${cleanUrl}`);
-      return;
-    }
 
     if (m3u8ByUrl.has(cleanUrl)) {
       const existing = m3u8ByUrl.get(cleanUrl);
@@ -1781,9 +1603,6 @@ async function main() {
 
     const mergeDomBatch = (batch) => {
       for (const item of batch) {
-        if (!isFootballItem(null, `${item.text || ''} ${item.href || ''}`)) {
-          continue;
-        }
         allDomItems.push(item);
         if (item.id && !domLinksById.has(item.id)) {
           domLinksById.set(item.id, item);
@@ -1834,10 +1653,6 @@ async function main() {
       if (!isLikelyMatchUrl(d.href, d.text)) continue;
 
       const apiMatch = d.id ? apiMetaRegistry.get(d.id) : null;
-      if (!isFootballItem(apiMatch?.rawItem || null, `${d.text} ${d.href} ${apiMatch?.leagueTitle || ''}`)) {
-        continue;
-      }
-
       const parsed = parseInfoFromTextBlock(d.text, d.href, d.caster, d.tabName);
       const apiParts = parseTitleParts(apiMatch?.title || '');
       const mergedHourDate = apiParts.hourDate || parsed.hourDate;
@@ -1890,9 +1705,6 @@ async function main() {
     matchesToVisit = matchesToVisit
       .filter((m) => {
         if (!m.url || !isLikelyMatchUrl(m.url, m.title)) return false;
-        if (!isFootballItem(m.rawItem || null, `${m.title} ${m.url} ${m.leagueTitle || ''}`)) {
-          return false;
-        }
         const k = m.id
           ? `id:${m.id}`
           : `title:${normalizeText(parseTitleParts(m.title).matchName)}|${m.hourDate || ''}`;
@@ -1913,7 +1725,7 @@ async function main() {
       if (m.url && !apiMetaRegistry.has(m.url)) apiMetaRegistry.set(m.url, m);
     }
 
-    log('INFO', `Tổng số trận BÓNG ĐÁ ưu tiên sẽ mở để dò thông tin và bắt .m3u8: ${matchesToVisit.length}`);
+    log('INFO', `Tổng số trận ưu tiên sẽ mở để dò thông tin và bắt .m3u8: ${matchesToVisit.length}`);
 
     for (const match of matchesToVisit) {
       if (isDeadlineReached()) {
@@ -1982,7 +1794,7 @@ async function main() {
   const apiEndpoints = Array.from(apiMap.values());
   const iframes = Array.from(iframeSet);
 
-  log('SUMMARY', `Hoàn tất: bắt được ${m3u8Entries.length} luồng .m3u8 BÓNG ĐÁ thật.`);
+  log('SUMMARY', `Hoàn tất: bắt được ${m3u8Entries.length} luồng .m3u8 thật.`);
   for (const st of m3u8Entries) {
     log('M3U8_ITEM', `  - ${st.title} (${st.leagueLogo || 'no-logo'}) -> ${st.url}`);
   }
@@ -2001,7 +1813,7 @@ async function main() {
     liveJsonUrl: LIVE_JSON_URL,
     groupName: GROUP_NAME,
     maxPastHours: MAX_PAST_HOURS,
-    filterMode: 'football_only_config_json_timeout_safe_preserve_on_empty',
+    filterMode: 'no_sport_keyword_filter_config_json_timeout_safe_preserve_on_empty',
     preservedPreviousM3u,
     m3u8StreamCount: m3u8Entries.length,
     apiCount: apiEndpoints.length,
