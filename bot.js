@@ -2,19 +2,36 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium, devices } from 'playwright';
 
-const TARGET_URL = process.env.TARGET_URL || 'https://giovang.baby';
+async function loadConfig() {
+  const configPath = path.resolve('config.json');
+  try {
+    const raw = await fs.readFile(configPath, 'utf8');
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+const FILE_CFG = await loadConfig();
+
+const TARGET_URL =
+  process.env.TARGET_URL || FILE_CFG.targetUrl || 'https://giovang.baby';
 const LIVE_JSON_URL =
   process.env.LIVE_JSON_URL ||
+  FILE_CFG.liveJsonUrl ||
   'https://live-api.keonhacaitp.one/storage/livestream/live.json';
 
-const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || 40);
-const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || 180000);
-const GOTO_TIMEOUT_MS = Number(process.env.GOTO_TIMEOUT_MS || 12000);
-const SETTLE_WAIT_MS = Number(process.env.SETTLE_WAIT_MS || 1200);
-const MAX_PAST_HOURS = Number(process.env.MAX_PAST_HOURS || 3.5);
-const KEEP_UPCOMING_HOURS = Number(process.env.KEEP_UPCOMING_HOURS || 18);
+const MAX_MATCHES_TO_VISIT = Number(process.env.MAX_MATCHES || FILE_CFG.maxMatches || 40);
+const MAX_TOTAL_RUNTIME_MS = Number(process.env.MAX_RUNTIME_MS || FILE_CFG.maxRuntimeMs || 180000);
+const GOTO_TIMEOUT_MS = Number(process.env.GOTO_TIMEOUT_MS || FILE_CFG.gotoTimeoutMs || 12000);
+const SETTLE_WAIT_MS = Number(process.env.SETTLE_WAIT_MS || FILE_CFG.settleWaitMs || 1200);
+const MAX_PAST_HOURS = Number(process.env.MAX_PAST_HOURS || FILE_CFG.maxPastHours || 3.5);
+const KEEP_UPCOMING_HOURS = Number(
+  process.env.KEEP_UPCOMING_HOURS || FILE_CFG.keepUpcomingHours || 18
+);
 
-const GROUP_NAME = process.env.M3U_GROUP_NAME || 'Giờ Vàng TV';
+const GROUP_NAME = process.env.M3U_GROUP_NAME || FILE_CFG.groupName || 'Giờ Vàng TV';
 
 const PLAYER_SELECTORS = [
   'video',
@@ -486,7 +503,7 @@ function getSortTimestampFromHourDate(hourDate = '') {
     return mo * 1000000 + dd * 10000 + 2359;
   }
 
-  const timeOnly = String(hourDate || '').match(/(\d{1,2}):(\d{2})/);
+  const timeOnly = String(hourDate || '').match(/^(\d{1,2}):(\d{2})$/);
   if (timeOnly) {
     const hh = Number(timeOnly[1]);
     const mi = Number(timeOnly[2]);
