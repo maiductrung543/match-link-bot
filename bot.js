@@ -13,7 +13,7 @@ async function loadConfig() {
 }
 
 const CFG = await loadConfig();
-const TARGET_URL = process.env.TARGET_URL || CFG.targetUrl || 'https://giovang.baby';
+const TARGET_URL = process.env.TARGET_URL || CFG.targetUrl || 'https://giovang.hair';
 const LIVE_JSON_URL =
   process.env.LIVE_JSON_URL ||
   CFG.liveJsonUrl ||
@@ -901,6 +901,7 @@ async function main() {
       item: meta?.rawItem || null,
       hourDate: parts.hourDate || meta?.hourDate || '',
       isLive: Boolean(meta?.isLive),
+      contextText: meta?.tabName || '',
       hasLiveStream: true,
     });
     if (!fresh.keep) return;
