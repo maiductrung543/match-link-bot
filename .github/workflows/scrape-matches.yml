@@ -29,8 +29,8 @@ jobs:
 
       - name: Run bot
         env:
-      
           MAX_MATCHES: '40'
+          MAX_RUNTIME_MS: '480000'
         run: node bot.js
 
       - name: Commit and push matches.m3u to repo
@@ -49,11 +49,14 @@ jobs:
           # Đồng bộ commit mới từ nhánh main trước khi push để tránh lỗi (fetch first)
           if ! git pull --rebase --autostash origin main; then
             git rebase --abort || true
+            cp matches.m3u /tmp/matches.m3u.latest
             git fetch origin main
             git checkout -B main origin/main
-            git checkout --theirs matches.m3u 2>/dev/null || true
+            cp /tmp/matches.m3u.latest matches.m3u
             git add matches.m3u
-            git commit -m "Update matches.m3u" --allow-empty
+            if ! git diff --staged --quiet; then
+              git commit -m "Update matches.m3u"
+            fi
           fi
 
           git push origin main
