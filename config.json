@@ -3,5 +3,6 @@
   "liveJsonUrl": "https://live-api.keonhacaitp.one/storage/livestream/live.json",
   "groupName": "Giờ Vàng TV",
   "maxPastHours": 3.5,
-  "keepUpcomingHours": 18
+  "keepUpcomingHours": 18,
+  "onlyFootball": true
 }
