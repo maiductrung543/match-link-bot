@@ -1,14 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-tay-ban-nha.png" group-title="Giờ Vàng TV",[03:00 05/12] Alaves vs Espanyol [ Bee ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796195546_hd/1796195546_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bo-dao-nha.png" group-title="Giờ Vàng TV",[03:15 05/12] Sporting CP vs Maritimo [ Mù ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796350232_hd/1796350232_hd@720p.m3u8
 #EXTINF:-1 group-title="Giờ Vàng TV",[08:00 05/12] Utah Utes vs Texas Tech Red Raiders 05 12 2kpyupzjj2qh [ Riko ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
@@ -169,3 +159,8 @@ https://pzhgifbkllliv.vcdn.cloud/1796388465_hd/1796388465_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796389382_hd/1796389382_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-phap.png" group-title="Giờ Vàng TV",[23:15 05/12] Lille OSC vs Auxerre [ Beo ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1796195616_hd/1796195616_hd@720p.m3u8
