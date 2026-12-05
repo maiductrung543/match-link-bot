@@ -58,9 +58,9 @@ const NON_CASTER_WORDS = new Set([
 const FOOTBALL_ALLOW_REGEX =
   /\b(?:bong da|football|soccer|v[\s.-]?league|j[\s.-]?league|k[\s.-]?league|premier league|la liga|serie a|serie b|bundesliga|ligue 1|ligue 2|champions league|europa league|conference league|world cup|fifa|afc|aff|asean cup|euro\s*20\d{2}|copa america|nations league|fa cup|carabao|eredivisie|primeira liga|super lig|saudi pro|roshn|fc|cf|sc|fk|sk|sv|vfb|vfl|tsg|rb|ac|as|inter|real|atletico|sporting|benfica|porto|ajax|psv|feyenoord|celtic|rangers|dinamo|lokomotiv|spartak|zenit|cska|shakhtar|united|city|albion|rovers|wanderers|hotspur|arsenal|chelsea|liverpool|everton|newcastle|aston villa|west ham|brighton|brentford|fulham|bournemouth|bayern|dortmund|leverkusen|frankfurt|stuttgart|paderborn|juventus|milan|roma|napoli|lazio|atalanta|fiorentina|bologna|torino|psg|paris saint germain|marseille|lyon|monaco|lille|toulouse|nice|lens|rennes|barcelona|sevilla|valencia|villarreal|betis|sociedad|bilbao|girona|kawasaki frontale|urawa|yokohama|kashima|gamba|cerezo|vissel|hiroshima|nam dinh|ha noi|cong an|the cong|binh duong|hoang anh gia lai|song lam|hai phong|thanh hoa|u17|u19|u20|u21|u23)\b/i;
 
-// Các môn & giải không phải bóng đá (bóng rổ, khúc côn cầu, đua xe, eSports, võ, bóng chuyền...)
+// Các môn & giải không phải bóng đá (bóng rổ, khúc côn cầu, bóng bầu dục Mỹ, bóng chuyền, đua xe, eSports, võ...)
 const NON_FOOTBALL_REGEX =
-  /\b(?:bong ro|basketball|nba|cba|nbl|kbl|wnba|euroleague|eurocup|fiba|trail blazers|utah jazz|ningbo rockets|monkey kings|flying tigers|jiushi sharks|new zealand breakers|melbourne united|illawarra hawks|sydney kings|busan ktf|magicwings|mobis phoebus|jeonju kcc|kcc egis|samsung thunders|cola turka|khuc con cau|hockey|nhl|khl|ahl|utah mammoth|golden knights|dua xe|formula 1|f1|grand prix|motogp|nascar|esports|the thao dien tu|dreamleague|pgl major|swiss round|stream a|stream b|dota|cs2|counter-strike|valorant|league of legends|lol|pubg|vo thuat|mma|ufc|boxing|one friday fights|inner circle|bong chuyen|volleyball|tauron liga|chks chelm|soop soopers|hungkuk|quan vot|tennis|atp|wta|cau long|badminton|bwf|bong ban|table tennis|bong bau duc|nfl|bong chay|mlb|npb|golf|pga)\b/i;
+  /\b(?:bong ro|basketball|nba|cba|nbl|kbl|wnba|euroleague|eurocup|fiba|trail blazers|utah jazz|ningbo rockets|monkey kings|flying tigers|jiushi sharks|new zealand breakers|melbourne united|illawarra hawks|sydney kings|busan ktf|magicwings|mobis phoebus|jeonju kcc|kcc egis|samsung thunders|cola turka|khuc con cau|hockey|nhl|khl|ahl|utah mammoth|golden knights|bong bau duc|american football|ncaa|big 12|sun belt|utes|red raiders|dua xe|formula 1|f1|grand prix|motogp|nascar|esports|the thao dien tu|dreamleague|pgl major|swiss round|stream a|stream b|dota|cs2|counter-strike|valorant|league of legends|lol|pubg|vo thuat|mma|ufc|boxing|one friday fights|inner circle|bong chuyen|volleyball|sv\.?league|bluteon|jtekt|greenwings|hisamitsu springs|toray arrows|suntory sunbirds|tauron liga|chks chelm|soop soopers|hungkuk|quan vot|tennis|atp|wta|cau long|badminton|bwf|bong ban|table tennis|nfl|bong chay|mlb|npb|golf|pga)\b/i;
 
 const log = (level, msg, extra = null) =>
   extra !== null
@@ -116,7 +116,7 @@ function isFootballEvent({ item = null, matchName = '', leagueTitle = '', league
       return { ok: true, reason: 'api_sport_football' };
     }
     if (
-      /\b(basketball|hockey|tennis|volleyball|esport|esports|mma|boxing|motorsport|f1|baseball|rugby|golf|badminton|bong ro|bong chuyen|quan vot|dua xe)\b/.test(
+      /\b(basketball|hockey|tennis|volleyball|esport|esports|mma|boxing|motorsport|f1|baseball|rugby|golf|badminton|bong ro|bong chuyen|quan vot|dua xe|bong bau duc)\b/.test(
         rawSport
       )
     ) {
@@ -124,21 +124,27 @@ function isFootballEvent({ item = null, matchName = '', leagueTitle = '', league
     }
   }
 
-  const combined = normText(`${leagueTitle} ${matchName} ${leagueLogo} ${contextText}`);
+  const textAndLeague = normText(`${leagueTitle} ${matchName} ${contextText}`);
+  const logoNorm = normText(leagueLogo);
+  const combined = `${textAndLeague} ${logoNorm}`.trim();
   if (!combined) return { ok: true, reason: 'empty_meta_keep' };
 
-  // Loại ngay nếu dính môn/giải không phải bóng đá (kể cả EuroLeague Basketball, NBA, CBA, NBL, KBL, NHL, F1, PGL, ONE, TAURON Liga...)
+  // 1. Loại ngay nếu tên trận, giải hoặc logo dính từ khóa môn khác
   if (NON_FOOTBALL_REGEX.test(combined)) {
     return { ok: false, reason: 'non_football_keyword' };
   }
 
-  // Giữ chắc nếu khớp giải/logo/CLB bóng đá
+  // 2. Ưu tiên giữ nếu có dấu hiệu bóng đá rõ ràng
   if (FOOTBALL_ALLOW_REGEX.test(combined)) {
     return { ok: true, reason: 'football_matched' };
   }
 
-  // Trận không rõ logo/giải nhưng không dính môn khác -> vẫn giữ để tránh bỏ sót giải nhỏ/giao hữu
-  return { ok: true, reason: 'neutral_keep' };
+  // 3. Nếu chưa rõ môn: kiểm tra thêm logo; có logo nhưng lộ rõ môn khác thì loại, còn lại giữ để tránh mất trận
+  if (logoNorm && NON_FOOTBALL_REGEX.test(logoNorm)) {
+    return { ok: false, reason: 'non_football_logo' };
+  }
+
+  return { ok: true, reason: logoNorm ? 'neutral_with_logo_keep' : 'neutral_no_logo_keep' };
 }
 
 function isLikelyMatchUrl(rawUrl = '', cardText = '') {
