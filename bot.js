@@ -2,9 +2,73 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium, devices } from 'playwright';
 
-async function loadConfig() {
+const DEFAULT_NON_MATCH_PATH_KEYWORDS = [
+  'tin-bong-da', 'livescore', 'nhan-dinh', 'ket-qua', 'lich-thi-dau',
+  'bang-xep-hang', 'bxh', 'top-nha-cai', 'rap-phim', 'chat-box',
+  'thong-so', 'trang-chu',
+];
+
+const DEFAULT_NON_CASTER_WORDS = [
+  'live', 'hot', 'hd', 'full hd', 'fhd', 'sd', 'vs', 'ft', 'ht', 'h1', 'h2',
+  'soi kèo', 'cược ngay', 'đang diễn ra', 'sắp diễn ra', 'bóng đá', 'trực tiếp',
+  'chưa rõ blv', 'chưa rõ giờ', 'trận bóng đá', 'rap phim', 'chat box',
+  'thong so', 'bxh', 'lich thi dau', 'ket qua', 'trang chu', 'top nha cai', 'doi thuong',
+];
+
+const DEFAULT_FOOTBALL_ALLOW_KEYWORDS = [
+  'bong da', 'football', 'soccer', 'v[\\s.-]?league', 'j[\\s.-]?league', 'k[\\s.-]?league',
+  'premier league', 'la liga', 'serie a', 'serie b', 'bundesliga', 'ligue 1', 'ligue 2',
+  'champions league', 'europa league', 'conference league', 'world cup', 'fifa', 'afc', 'aff',
+  'asean cup', 'euro\\s*20\\d{2}', 'copa america', 'nations league', 'fa cup', 'carabao',
+  'eredivisie', 'primeira liga', 'super lig', 'saudi pro', 'roshn', 'fc', 'cf', 'sc', 'fk',
+  'sk', 'sv', 'vfb', 'vfl', 'tsg', 'rb', 'ac', 'as', 'inter', 'real', 'atletico', 'sporting',
+  'benfica', 'porto', 'ajax', 'psv', 'feyenoord', 'celtic', 'rangers', 'dinamo', 'lokomotiv',
+  'spartak', 'zenit', 'cska', 'shakhtar', 'united', 'city', 'albion', 'rovers', 'wanderers',
+  'hotspur', 'arsenal', 'chelsea', 'liverpool', 'everton', 'newcastle', 'aston villa',
+  'west ham', 'brighton', 'brentford', 'fulham', 'bournemouth', 'bayern', 'dortmund',
+  'leverkusen', 'frankfurt', 'stuttgart', 'paderborn', 'juventus', 'milan', 'roma', 'napoli',
+  'lazio', 'atalanta', 'fiorentina', 'bologna', 'torino', 'psg', 'paris saint germain',
+  'marseille', 'lyon', 'monaco', 'lille', 'toulouse', 'nice', 'lens', 'rennes', 'barcelona',
+  'sevilla', 'valencia', 'villarreal', 'betis', 'sociedad', 'bilbao', 'girona',
+  'kawasaki frontale', 'urawa', 'yokohama', 'kashima', 'gamba', 'cerezo', 'vissel', 'hiroshima',
+  'nam dinh', 'ha noi', 'cong an', 'the cong', 'binh duong', 'hoang anh gia lai', 'song lam',
+  'hai phong', 'thanh hoa', 'u17', 'u19', 'u20', 'u21', 'u23',
+];
+
+const DEFAULT_NON_FOOTBALL_KEYWORDS = [
+  'bong ro', 'basketball', 'nba', 'cba', 'nbl', 'kbl', 'wnba', 'euroleague', 'eurocup', 'fiba',
+  'trail blazers', 'utah jazz', 'ningbo rockets', 'monkey kings', 'flying tigers', 'jiushi sharks',
+  'new zealand breakers', 'melbourne united', 'illawarra hawks', 'sydney kings', 'busan ktf',
+  'magicwings', 'mobis phoebus', 'jeonju kcc', 'kcc egis', 'samsung thunders', 'cola turka',
+  'khuc con cau', 'hockey', 'nhl', 'khl', 'ahl', 'utah mammoth', 'golden knights',
+  'bong bau duc', 'american football', 'ncaa', 'big 12', 'sun belt', 'utes', 'red raiders',
+  'dua xe', 'formula 1', 'f1', 'grand prix', 'motogp', 'nascar', 'esports', 'the thao dien tu',
+  'dreamleague', 'pgl major', 'swiss round', 'stream a', 'stream b', 'dota', 'cs2',
+  'counter-strike', 'valorant', 'league of legends', 'lol', 'pubg', 'vo thuat', 'mma', 'ufc',
+  'boxing', 'one friday fights', 'inner circle', 'bong chuyen', 'volleyball', 'sv.?league',
+  'bluteon', 'jtekt', 'greenwings', 'hisamitsu springs', 'toray arrows', 'suntory sunbirds',
+  'tauron liga', 'chks chelm', 'soop soopers', 'hungkuk', 'quan vot', 'tennis', 'atp', 'wta',
+  'cau long', 'badminton', 'bwf', 'bong ban', 'table tennis', 'nfl', 'bong chay', 'mlb',
+  'npb', 'golf', 'pga',
+];
+
+const log = (level, msg, extra = null) =>
+  extra !== null
+    ? console.log(`[${new Date().toISOString()}] [${level}] ${msg}`, extra)
+    : console.log(`[${new Date().toISOString()}] [${level}] ${msg}`);
+
+const normText = (s = '') =>
+  String(s)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .replace(/đ/g, 'd')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+async function loadJsonFile(fileName) {
   try {
-    const raw = await fs.readFile(path.resolve('config.json'), 'utf8');
+    const raw = await fs.readFile(path.resolve(fileName), 'utf8');
     const data = JSON.parse(raw);
     return data && typeof data === 'object' ? data : {};
   } catch {
@@ -12,7 +76,24 @@ async function loadConfig() {
   }
 }
 
-const CFG = await loadConfig();
+function buildWordBoundaryRegex(keywords, fallbackKeywords) {
+  const list = (Array.isArray(keywords) && keywords.length > 0 ? keywords : fallbackKeywords)
+    .map((k) => String(k || '').trim())
+    .filter(Boolean);
+  if (list.length === 0) return null;
+  return new RegExp(`\\b(?:${list.join('|')})\\b`, 'i');
+}
+
+function buildPathRegex(keywords, fallbackKeywords) {
+  const list = (Array.isArray(keywords) && keywords.length > 0 ? keywords : fallbackKeywords)
+    .map((k) => String(k || '').trim())
+    .filter(Boolean);
+  return new RegExp(`\\/(?:${list.join('|')})(?:\\/|$|\\?)`, 'i');
+}
+
+const CFG = await loadJsonFile('config.json');
+const FILTERS = await loadJsonFile('filters.json');
+
 const TARGET_URL = process.env.TARGET_URL || CFG.targetUrl || 'https://giovang.hair';
 const LIVE_JSON_URL =
   process.env.LIVE_JSON_URL ||
@@ -44,37 +125,27 @@ const PLAYER_SELECTORS = [
   '[class*="play"]',
 ];
 
-const NON_MATCH_PATH_REGEX =
-  /\/(?:tin-bong-da|livescore|nhan-dinh|ket-qua|lich-thi-dau|bang-xep-hang|bxh|top-nha-cai|rap-phim|chat-box|thong-so|trang-chu)(?:\/|$|\?)/i;
+const NON_MATCH_PATH_REGEX = buildPathRegex(
+  FILTERS.nonMatchPathKeywords,
+  DEFAULT_NON_MATCH_PATH_KEYWORDS
+);
 
-const NON_CASTER_WORDS = new Set([
-  'live', 'hot', 'hd', 'full hd', 'fhd', 'sd', 'vs', 'ft', 'ht', 'h1', 'h2',
-  'soi kèo', 'cược ngay', 'đang diễn ra', 'sắp diễn ra', 'bóng đá', 'trực tiếp',
-  'chưa rõ blv', 'chưa rõ giờ', 'trận bóng đá', 'rap phim', 'chat box',
-  'thong so', 'bxh', 'lich thi dau', 'ket qua', 'trang chu', 'top nha cai', 'doi thuong',
-]);
+const NON_CASTER_WORDS = new Set(
+  (Array.isArray(FILTERS.nonCasterWords) && FILTERS.nonCasterWords.length > 0
+    ? FILTERS.nonCasterWords
+    : DEFAULT_NON_CASTER_WORDS
+  ).map((w) => normText(w))
+);
 
-// Dấu hiệu giải đấu / logo / tên đội bóng đá rõ ràng (ưu tiên giữ)
-const FOOTBALL_ALLOW_REGEX =
-  /\b(?:bong da|football|soccer|v[\s.-]?league|j[\s.-]?league|k[\s.-]?league|premier league|la liga|serie a|serie b|bundesliga|ligue 1|ligue 2|champions league|europa league|conference league|world cup|fifa|afc|aff|asean cup|euro\s*20\d{2}|copa america|nations league|fa cup|carabao|eredivisie|primeira liga|super lig|saudi pro|roshn|fc|cf|sc|fk|sk|sv|vfb|vfl|tsg|rb|ac|as|inter|real|atletico|sporting|benfica|porto|ajax|psv|feyenoord|celtic|rangers|dinamo|lokomotiv|spartak|zenit|cska|shakhtar|united|city|albion|rovers|wanderers|hotspur|arsenal|chelsea|liverpool|everton|newcastle|aston villa|west ham|brighton|brentford|fulham|bournemouth|bayern|dortmund|leverkusen|frankfurt|stuttgart|paderborn|juventus|milan|roma|napoli|lazio|atalanta|fiorentina|bologna|torino|psg|paris saint germain|marseille|lyon|monaco|lille|toulouse|nice|lens|rennes|barcelona|sevilla|valencia|villarreal|betis|sociedad|bilbao|girona|kawasaki frontale|urawa|yokohama|kashima|gamba|cerezo|vissel|hiroshima|nam dinh|ha noi|cong an|the cong|binh duong|hoang anh gia lai|song lam|hai phong|thanh hoa|u17|u19|u20|u21|u23)\b/i;
+const FOOTBALL_ALLOW_REGEX = buildWordBoundaryRegex(
+  FILTERS.footballAllowKeywords,
+  DEFAULT_FOOTBALL_ALLOW_KEYWORDS
+);
 
-// Các môn & giải không phải bóng đá (bóng rổ, khúc côn cầu, bóng bầu dục Mỹ, bóng chuyền, đua xe, eSports, võ...)
-const NON_FOOTBALL_REGEX =
-  /\b(?:bong ro|basketball|nba|cba|nbl|kbl|wnba|euroleague|eurocup|fiba|trail blazers|utah jazz|ningbo rockets|monkey kings|flying tigers|jiushi sharks|new zealand breakers|melbourne united|illawarra hawks|sydney kings|busan ktf|magicwings|mobis phoebus|jeonju kcc|kcc egis|samsung thunders|cola turka|khuc con cau|hockey|nhl|khl|ahl|utah mammoth|golden knights|bong bau duc|american football|ncaa|big 12|sun belt|utes|red raiders|dua xe|formula 1|f1|grand prix|motogp|nascar|esports|the thao dien tu|dreamleague|pgl major|swiss round|stream a|stream b|dota|cs2|counter-strike|valorant|league of legends|lol|pubg|vo thuat|mma|ufc|boxing|one friday fights|inner circle|bong chuyen|volleyball|sv\.?league|bluteon|jtekt|greenwings|hisamitsu springs|toray arrows|suntory sunbirds|tauron liga|chks chelm|soop soopers|hungkuk|quan vot|tennis|atp|wta|cau long|badminton|bwf|bong ban|table tennis|nfl|bong chay|mlb|npb|golf|pga)\b/i;
-
-const log = (level, msg, extra = null) =>
-  extra !== null
-    ? console.log(`[${new Date().toISOString()}] [${level}] ${msg}`, extra)
-    : console.log(`[${new Date().toISOString()}] [${level}] ${msg}`);
-
-const normText = (s = '') =>
-  String(s)
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .replace(/đ/g, 'd')
-    .replace(/\s+/g, ' ')
-    .trim();
+const NON_FOOTBALL_REGEX = buildWordBoundaryRegex(
+  FILTERS.nonFootballKeywords,
+  DEFAULT_NON_FOOTBALL_KEYWORDS
+);
 
 const slugify = (s = '') =>
   normText(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -135,18 +206,15 @@ function isFootballEvent({ item = null, matchName = '', leagueTitle = '', league
   const combined = `${textAndLeague} ${logoNorm}`.trim();
   if (!combined) return { ok: true, reason: 'empty_meta_keep' };
 
-  // 1. Loại ngay nếu tên trận, giải hoặc logo dính từ khóa môn khác
-  if (NON_FOOTBALL_REGEX.test(combined)) {
+  if (NON_FOOTBALL_REGEX && NON_FOOTBALL_REGEX.test(combined)) {
     return { ok: false, reason: 'non_football_keyword' };
   }
 
-  // 2. Ưu tiên giữ nếu có dấu hiệu bóng đá rõ ràng
-  if (FOOTBALL_ALLOW_REGEX.test(combined)) {
+  if (FOOTBALL_ALLOW_REGEX && FOOTBALL_ALLOW_REGEX.test(combined)) {
     return { ok: true, reason: 'football_matched' };
   }
 
-  // 3. Nếu chưa rõ môn: kiểm tra thêm logo; có logo nhưng lộ rõ môn khác thì loại
-  if (logoNorm && NON_FOOTBALL_REGEX.test(logoNorm)) {
+  if (logoNorm && NON_FOOTBALL_REGEX && NON_FOOTBALL_REGEX.test(logoNorm)) {
     return { ok: false, reason: 'non_football_logo' };
   }
 
@@ -576,7 +644,6 @@ function buildMatchesFromPayloads(payloads, baseUrl, domLinksById, registry, now
     const leagueLogo = cleanLogo(meta.leagueLogo || dom?.leagueLogo || '');
     const isLive = meta.isLive || (dom ? isLiveItem(item, dom.text) : false);
 
-    // Lọc bỏ các trận không có logo giải
     if (!hasValidLeagueLogo(leagueLogo)) {
       filtered++;
       log('FILTER_LOGO', `Bỏ trận không có logo giải: [${hourDate || 'Chưa rõ giờ'}] ${matchName || id}`);
@@ -973,7 +1040,6 @@ async function main() {
     const parts = parseTitle(meta.title);
     const logo = cleanLogo(meta.leagueLogo || '');
 
-    // Bỏ qua luồng của trận không có logo giải
     if (!hasValidLeagueLogo(logo)) return;
 
     const sportCheck = isFootballEvent({
@@ -1171,7 +1237,6 @@ async function main() {
       const key = d.id ? `id:${d.id}` : `title:${normText(matchName)}|${hourDate}`;
       if (seenKeys.has(key)) continue;
 
-      // Lọc bỏ trận DOM không có logo giải
       if (!hasValidLeagueLogo(leagueLogo)) {
         log('FILTER_LOGO', `Bỏ trận DOM không có logo giải: [${hourDate || 'Chưa rõ giờ'}] ${matchName || d.href}`);
         continue;
