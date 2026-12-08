@@ -1,14 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/uefa-champions-league.png" group-title="Giờ Vàng TV",[00:45 09/12] Viking vs Feyenoord Rotterdam [ Tỵ ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://tntlrahk96liv.vcdn.cloud/1796657455_hd/1796657455_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/uefa-champions-league.png" group-title="Giờ Vàng TV",[00:45 09/12] Villarreal vs Sabah FK [ NgọNg ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://tntlrahk96liv.vcdn.cloud/1796752877_hd/1796752877_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/afc-champions-league.png" group-title="Giờ Vàng TV",[01:15 09/12] Al Ahli Jeddah vs Shabab Al Ahli [ HứA ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
@@ -54,7 +44,7 @@ https://tntlrahk96liv.vcdn.cloud/1796657588_hd/1796657588_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://tntlrahk96liv.vcdn.cloud/1796758864_hd/1796758864_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/uefa-champions-league.png" group-title="Giờ Vàng TV",[03:00 09/12] Manchester United vs RB Leipzig [ Hau ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/uefa-champions-league.png" group-title="Giờ Vàng TV",[03:00 09/12] Manchester United vs RB Leipzig [ Cay + Dory ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
@@ -64,3 +54,13 @@ https://tntlrahk96liv.vcdn.cloud/1796657524_hd/1796657524_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://tntlrahk96liv.vcdn.cloud/1796657499_hd/1796657499_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/afc-cup.png" group-title="Giờ Vàng TV",[20:45 09/12] Arkadag FK vs Al-Jazira(UAE) [ Tỵ ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://tntlrahk96liv.vcdn.cloud/1796618040_hd/1796618040_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/afc-cup.png" group-title="Giờ Vàng TV",[20:45 09/12] Gol Gohar FC vs Al-Muharraq [ Bee ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://tntlrahk96liv.vcdn.cloud/1796618063_hd/1796618063_hd@720p.m3u8
