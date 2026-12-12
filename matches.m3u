@@ -1,19 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[22:00 12/12] Fulham vs Brentford [ HấU ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796995522_hd/1796995522_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[22:00 12/12] Ipswich vs Newcastle United [ NgọNg ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796995497_hd/1796995497_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[22:00 12/12] Liverpool vs Leeds United [ Daucauliver ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1797084571_hd/1797084571_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-tay-ban-nha.png" group-title="Giờ Vàng TV",[22:15 12/12] Villarreal vs Rayo Vallecano [ Mason ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
@@ -24,6 +9,11 @@ https://pzhgifbkllliv.vcdn.cloud/1796995545_hd/1796995545_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796927868_hd/1796927868_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-y.png" group-title="Giờ Vàng TV",[00:00 13/12] Lecce vs US Sassuolo Calcio [ Fin ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1796927917_hd/1796927917_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-a-rap-xe-ut.jpg" group-title="Giờ Vàng TV",[00:30 13/12] Al-Nassr FC vs Al-Shabab [ NgọNg ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
@@ -69,7 +59,7 @@ https://pzhgifbkllliv.vcdn.cloud/1796928473_hd/1796928473_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796928265_hd/1796928265_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-phap.png" group-title="Giờ Vàng TV",[02:45 13/12] Nice vs Lens [ Beo ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-phap.png" group-title="Giờ Vàng TV",[02:45 13/12] Nice vs Lens [ Bee ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
@@ -79,7 +69,7 @@ https://pzhgifbkllliv.vcdn.cloud/1796928436_hd/1796928436_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1797058788_hd/1797058788_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bo-dao-nha.png" group-title="Giờ Vàng TV",[03:30 13/12] Gil Vicente vs Sporting CP [ Ngong ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bo-dao-nha.png" group-title="Giờ Vàng TV",[03:30 13/12] Gil Vicente vs Sporting CP [ NgọNg ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
@@ -89,13 +79,23 @@ https://pzhgifbkllliv.vcdn.cloud/1796928590_hd/1796928590_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796996641_hd/1796996641_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/v-league.png" group-title="Giờ Vàng TV",[17:00 13/12] Thanh Hóa vs TP Hồ Chí Minh [ Ty ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/v-league.png" group-title="Giờ Vàng TV",[17:00 13/12] Thanh Hóa vs TP Hồ Chí Minh [ Tỵ ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796995750_hd/1796995750_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-viet-nam.png" group-title="Giờ Vàng TV",[17:00 13/12] TP Hồ Chí Minh vs Đồng Tâm Long An [ Teo ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-viet-nam.png" group-title="Giờ Vàng TV",[17:00 13/12] TP Hồ Chí Minh vs Đồng Tâm Long An [ TèO ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796995778_hd/1796995778_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-viet-nam.png" group-title="Giờ Vàng TV",[18:00 13/12] Becamex Bình Dương vs Hung Yen [ HấU ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1796995865_hd/1796995865_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-viet-nam.png" group-title="Giờ Vàng TV",[18:00 13/12] Thai Nguyen vs Khánh Hòa [ Mason ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1796995839_hd/1796995839_hd@720p.m3u8
