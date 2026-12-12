@@ -4,16 +4,6 @@
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1797007437_hd/1797007437_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-nhat-ban.jpg" group-title="Giờ Vàng TV",[12:00 12/12] Cerezo Osaka vs FC Machida Zelvia [ Mù ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1797006996_hd/1797006996_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-nhat-ban.jpg" group-title="Giờ Vàng TV",[12:00 12/12] Shimizu S-Pulse vs Vissel Kobe [ HấU ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1797007041_hd/1797007041_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-uc.png" group-title="Giờ Vàng TV",[13:00 12/12] Central Coast Mariners FC vs Brisbane Roar FC [ Fin ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
@@ -124,6 +114,11 @@ https://pzhgifbkllliv.vcdn.cloud/1796928148_hd/1796928148_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796927967_hd/1796927967_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[00:30 13/12] Manchester City vs Chelsea FC [ Ben ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1797007284_hd/1797007284_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[00:30 13/12] Manchester City vs Chelsea FC [ Hau ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
@@ -159,11 +154,11 @@ https://pzhgifbkllliv.vcdn.cloud/1796928265_hd/1796928265_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796928436_hd/1796928436_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-tay-ban-nha.png" group-title="Giờ Vàng TV",[03:00 13/12] Real Betis vs Racing Santander [ Ben ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-tay-ban-nha.png" group-title="Giờ Vàng TV",[03:00 13/12] Real Betis vs Racing Santander [ Mù ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796928542_hd/1796928542_hd@720p.m3u8
+https://pzhgifbkllliv.vcdn.cloud/1797058788_hd/1797058788_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bo-dao-nha.png" group-title="Giờ Vàng TV",[03:30 13/12] Gil Vicente vs Sporting CP [ Ngong ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
