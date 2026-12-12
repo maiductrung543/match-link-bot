@@ -1,19 +1,9 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-phap.png" group-title="Giờ Vàng TV",[23:15 12/12] Paris Saint Germain vs Paris FC [ Mù ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796927868_hd/1796927868_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-y.png" group-title="Giờ Vàng TV",[00:00 13/12] Lecce vs US Sassuolo Calcio [ Fin ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796927917_hd/1796927917_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-a-rap-xe-ut.jpg" group-title="Giờ Vàng TV",[00:30 13/12] Al-Nassr FC vs Al-Shabab [ NgọNg ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796928107_hd/1796928107_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-tay-ban-nha.png" group-title="Giờ Vàng TV",[00:30 13/12] Malaga vs Barcelona [ Nem ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
@@ -39,11 +29,6 @@ https://pzhgifbkllliv.vcdn.cloud/1797080844_hd/1797080844_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796928068_hd/1796928068_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bo-dao-nha.png" group-title="Giờ Vàng TV",[01:00 13/12] Maritimo vs Rio Ave [ Trĩ ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796928224_hd/1796928224_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-phap.png" group-title="Giờ Vàng TV",[02:45 13/12] Angers SCO vs Strasbourg [ Fin ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
@@ -134,3 +119,8 @@ https://pzhgifbkllliv.vcdn.cloud/1796995889_hd/1796995889_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796997258_hd/1796997258_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/v-league.png" group-title="Giờ Vàng TV",[19:15 13/12] Công An Hà Nội vs Hoàng Anh Gia Lai [ Ty ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1796995917_hd/1796995917_hd@720p.m3u8
