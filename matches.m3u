@@ -1,19 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/en/7/72/Sultanlar_Ligi.png" group-title="Giờ Vàng TV",[17:00 13/12] Kuzey Boru Genclik Nữ vs Fenerbahce Nữ [ Ngu ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796996641_hd/1796996641_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/v-league.png" group-title="Giờ Vàng TV",[17:00 13/12] Thanh Hóa vs TP Hồ Chí Minh [ Tỵ ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796995750_hd/1796995750_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-viet-nam.png" group-title="Giờ Vàng TV",[17:00 13/12] TP Hồ Chí Minh vs Đồng Tâm Long An [ TèO ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.hair/
-#EXTHTTP:{"origin":"https://giovang.hair"}
-https://pzhgifbkllliv.vcdn.cloud/1796995778_hd/1796995778_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-viet-nam.png" group-title="Giờ Vàng TV",[18:00 13/12] Becamex Bình Dương vs Hung Yen [ HấU ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
@@ -89,16 +74,46 @@ https://pzhgifbkllliv.vcdn.cloud/1796996753_hd/1796996753_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1796996282_hd/1796996282_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/world-cup-u17.png" group-title="Giờ Vàng TV",[23:00 13/12] Tây Ban Nha U17 vs Ý U17 [ CậN ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1797163043_hd/1797163043_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-phap.png" group-title="Giờ Vàng TV",[23:15 13/12] Stade Rennais FC vs AS Monaco [ TèO ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1797163075_hd/1797163075_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[23:30 13/12] Coventry vs Aston Villa [ ChồN ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1797161219_hd/1797161219_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-duc.png" group-title="Giờ Vàng TV",[23:30 13/12] Hoffenheim vs Bayern Munich [ Tỵ ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1797163107_hd/1797163107_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-y.png" group-title="Giờ Vàng TV",[00:00 14/12] Parma vs Fiorentina [ Bee ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1797163156_hd/1797163156_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bi.png" group-title="Giờ Vàng TV",[00:30 14/12] KV Mechelen vs Saint Gilloise [ Fin ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1797163192_hd/1797163192_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-tay-ban-nha.png" group-title="Giờ Vàng TV",[00:30 14/12] Real Sociedad vs Getafe [ Mason ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
 #EXTHTTP:{"origin":"https://giovang.hair"}
 https://pzhgifbkllliv.vcdn.cloud/1797161241_hd/1797161241_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bo-dao-nha.png" group-title="Giờ Vàng TV",[01:00 14/12] Vitoria Guimaraes vs Alverca [ ĐIếC ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.hair/
+#EXTHTTP:{"origin":"https://giovang.hair"}
+https://pzhgifbkllliv.vcdn.cloud/1797163253_hd/1797163253_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[02:00 14/12] Crystal Palace vs Manchester United [ ChồN ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.hair/
