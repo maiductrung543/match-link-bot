@@ -1,5 +1,5 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-a-rap-xe-ut.jpg" group-title="Giờ Vàng TV",[21:45 17/12] Al-Riyadh vs Al Ittihad Jeddah [ Tỵ ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-a-rap-xe-ut.jpg" group-title="Giờ Vàng TV",[21:45 17/12] Al-Riyadh vs Al Ittihad Jeddah [ Ty ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
@@ -39,6 +39,11 @@ https://pzhgifbkllliv.vcdn.cloud/1797322464_hd/1797322464_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
 https://pzhgifbkllliv.vcdn.cloud/1797322405_hd/1797322405_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/cup-lien-doan-anh.jpg" group-title="Giờ Vàng TV",[03:00 18/12] Fleetwood Town vs Everton [ Mù ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.cash/
+#EXTHTTP:{"origin":"https://giovang.cash"}
+https://pzhgifbkllliv.vcdn.cloud/1797522116_hd/1797522116_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/europa-conference-league.jpg" group-title="Giờ Vàng TV",[03:00 18/12] Gent vs Brann [ Daucaumu ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
