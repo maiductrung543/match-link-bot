@@ -1,14 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-viet-nam.png" group-title="Giờ Vàng TV",[18:00 19/12] Hung Yen vs TP Hồ Chí Minh [ TèO ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.cash/
-#EXTHTTP:{"origin":"https://giovang.cash"}
-https://pzhgifbkllliv.vcdn.cloud/1797655212_hd/1797655212_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-viet-nam.png" group-title="Giờ Vàng TV",[18:00 19/12] Than Quảng Ninh vs Huế FC [ Tỵ ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.cash/
-#EXTHTTP:{"origin":"https://giovang.cash"}
-https://pzhgifbkllliv.vcdn.cloud/1797655190_hd/1797655190_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[19:30 19/12] Brentford vs Newcastle United [ SúP ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
@@ -44,7 +34,7 @@ https://pzhgifbkllliv.vcdn.cloud/1797655358_hd/1797655358_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
 https://pzhgifbkllliv.vcdn.cloud/1797655396_hd/1797655396_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[22:00 19/12] Leeds United vs Fulham [ Tri ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[22:00 19/12] Leeds United vs Fulham [ Trĩ ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
