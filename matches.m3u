@@ -1,24 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[22:00 19/12] Leeds United vs Fulham [ Trĩ ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.cash/
-#EXTHTTP:{"origin":"https://giovang.cash"}
-https://pzhgifbkllliv.vcdn.cloud/1797655423_hd/1797655423_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[22:00 19/12] Manchester City vs Hull City [ Ben ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.cash/
-#EXTHTTP:{"origin":"https://giovang.cash"}
-https://pzhgifbkllliv.vcdn.cloud/1797655442_hd/1797655442_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-tay-ban-nha.png" group-title="Giờ Vàng TV",[22:15 19/12] Valencia vs Espanyol [ Mason ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.cash/
-#EXTHTTP:{"origin":"https://giovang.cash"}
-https://pzhgifbkllliv.vcdn.cloud/1797655454_hd/1797655454_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSarad4-4lEtw61FoJCdDoDtUu72N24ZTQO9sYK2b1-6g&s=10" group-title="Giờ Vàng TV",[22:30 19/12] Hồ Tuấn An vs Tô Hợp Đề Giang [ Sư Cô ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.cash/
-#EXTHTTP:{"origin":"https://giovang.cash"}
-https://pzhgifbkllliv.vcdn.cloud/1797680007_hd/1797680007_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/default.png" group-title="Giờ Vàng TV",[23:00 19/12] Al-Qadasiya vs Al Ahli Jeddah [ CầY ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
