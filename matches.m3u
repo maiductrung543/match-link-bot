@@ -1,9 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-uae.png" group-title="Giờ Vàng TV",[22:35 23/12] Ajman Club vs Al Wasl FC [ Ngu ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.cash/
-#EXTHTTP:{"origin":"https://giovang.cash"}
-https://pzhgifbkllliv.vcdn.cloud/1797967633_hd/1797967633_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/default.png" group-title="Giờ Vàng TV",[23:00 23/12] Al Ahli Jeddah vs Al-Nassr FC [ Ben ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
@@ -24,3 +19,8 @@ https://pzhgifbkllliv.vcdn.cloud/1798040187_hd/1798040187_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
 https://pzhgifbkllliv.vcdn.cloud/1798040852_hd/1798040852_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-iran.png" group-title="Giờ Vàng TV",[18:30 24/12] Zob Ahan vs Kheybar Khorramabad [ Teo ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.cash/
+#EXTHTTP:{"origin":"https://giovang.cash"}
+https://pzhgifbkllliv.vcdn.cloud/1798040900_hd/1798040900_hd@720p.m3u8
