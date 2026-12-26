@@ -49,6 +49,11 @@ https://pzhgifbkllliv.vcdn.cloud/1798051290_hd/1798051290_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
 https://pzhgifbkllliv.vcdn.cloud/1798051336_hd/1798051336_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/en/7/72/Sultanlar_Ligi.png" group-title="Giờ Vàng TV",[23:59 26/12] Lublin vs Zawiercie [ SúN ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.cash/
+#EXTHTTP:{"origin":"https://giovang.cash"}
+https://pzhgifbkllliv.vcdn.cloud/1798300338_hd/1798300338_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bi.png" group-title="Giờ Vàng TV",[00:15 27/12] OH Leuven vs Westerlo [ NgọNg ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
@@ -64,7 +69,27 @@ https://pzhgifbkllliv.vcdn.cloud/1798086523_hd/1798086523_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
 https://pzhgifbkllliv.vcdn.cloud/1798086528_hd/1798086528_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-uc.png" group-title="Giờ Vàng TV",[14:00 27/12] Melbourne City vs Auckland FC [ Tỵ ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bi.png" group-title="Giờ Vàng TV",[02:45 27/12] La Louviere vs Red Star Waasland-Beveren [ TèO ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.cash/
+#EXTHTTP:{"origin":"https://giovang.cash"}
+https://pzhgifbkllliv.vcdn.cloud/1798299865_hd/1798299865_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bi.png" group-title="Giờ Vàng TV",[02:45 27/12] Standard Liege vs Saint Gilloise [ NgọNg ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.cash/
+#EXTHTTP:{"origin":"https://giovang.cash"}
+https://pzhgifbkllliv.vcdn.cloud/1798299905_hd/1798299905_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[03:00 27/12] Newcastle United vs Manchester City [ Ben ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.cash/
+#EXTHTTP:{"origin":"https://giovang.cash"}
+https://pzhgifbkllliv.vcdn.cloud/1798300019_hd/1798300019_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[03:00 27/12] Newcastle United vs Manchester City [ SúP ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.cash/
+#EXTHTTP:{"origin":"https://giovang.cash"}
+https://pzhgifbkllliv.vcdn.cloud/1798299992_hd/1798299992_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-uc.png" group-title="Giờ Vàng TV",[14:00 27/12] Melbourne City vs Auckland FC [ Ty ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
