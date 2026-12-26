@@ -1,9 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-thai-lan.png" group-title="Giờ Vàng TV",[18:00 26/12] Buriram United vs Bangkok United FC [ TèO ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.cash/
-#EXTHTTP:{"origin":"https://giovang.cash"}
-https://pzhgifbkllliv.vcdn.cloud/1798049591_hd/1798049591_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-indonesia.jpg" group-title="Giờ Vàng TV",[19:00 26/12] Garudayaksa vs Adhyaksa Farmel FC [ Trĩ ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
@@ -94,13 +89,13 @@ https://pzhgifbkllliv.vcdn.cloud/1798086434_hd/1798086434_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
 https://pzhgifbkllliv.vcdn.cloud/1798086528_hd/1798086528_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[00:30 27/12] Hull City vs Liverpool [ Ben ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.cash/
-#EXTHTTP:{"origin":"https://giovang.cash"}
-https://pzhgifbkllliv.vcdn.cloud/1798269069_hd/1798269069_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/ngoai-hang-anh.png" group-title="Giờ Vàng TV",[00:30 27/12] Hull City vs Liverpool [ Daucauliver ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.cash/
 #EXTHTTP:{"origin":"https://giovang.cash"}
 https://pzhgifbkllliv.vcdn.cloud/1798086523_hd/1798086523_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-uc.png" group-title="Giờ Vàng TV",[14:00 27/12] Melbourne City vs Auckland FC [ Ty ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.cash/
+#EXTHTTP:{"origin":"https://giovang.cash"}
+https://pzhgifbkllliv.vcdn.cloud/1798185805_hd/1798185805_hd@720p.m3u8
