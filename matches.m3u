@@ -1,9 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDZiqd1qx2J_m4qq4WC2V-nA4zpH2_vNlSrEWfR9tQtDOqsw0dYKkmbNuU&s=10" group-title="Giờ Vàng TV",[11:00 31/12] Super RIZIN.6 - Võ Super RIZIN.6 [ Cu ]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
-#EXTVLCOPT:http-referrer=https://giovang.wine/
-#EXTHTTP:{"origin":"https://giovang.wine"}
-https://pzhgifbkllliv.vcdn.cloud/1797647082_hd/1797647082_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRigzHwT-6XkCxIFFc9pVxokKIk7sbAZiaqM9ajk8cC6w&s=10" group-title="Giờ Vàng TV",[11:00 31/12] Super RIZIN.6 [ Cu ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.wine/
