@@ -1,9 +1,9 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-uc.png" group-title="Giờ Vàng TV",[11:00 01/01] Auckland FC vs Adelaide United FC [ SúP ]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-uc.png" group-title="Giờ Vàng TV",[15:00 01/01] Western Sydney Wanderers vs FC Macarthur [ TèO ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.wine/
 #EXTHTTP:{"origin":"https://giovang.wine"}
-https://pzhgifbkllliv.vcdn.cloud/1798760518_hd/1798760518_hd@720p.m3u8
+https://pzhgifbkllliv.vcdn.cloud/1798782959_hd/1798782959_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-anh.png" group-title="Giờ Vàng TV",[19:30 01/01] Millwall vs Wolves [ Mason ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.wine/
@@ -14,6 +14,11 @@ https://pzhgifbkllliv.vcdn.cloud/1798545975_hd/1798545975_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.wine/
 #EXTHTTP:{"origin":"https://giovang.wine"}
 https://pzhgifbkllliv.vcdn.cloud/1798546073_hd/1798546073_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-qatar.gif" group-title="Giờ Vàng TV",[20:15 01/01] Muaither SC vs Al Mesaimeer [ Fin ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.wine/
+#EXTHTTP:{"origin":"https://giovang.wine"}
+https://pzhgifbkllliv.vcdn.cloud/1798783016_hd/1798783016_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/hang-nhat-anh.png" group-title="Giờ Vàng TV",[22:00 01/01] Birmingham vs Portsmouth [ HấU ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.wine/
