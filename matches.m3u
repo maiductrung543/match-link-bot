@@ -9,6 +9,11 @@ https://pzhgifbkllliv.vcdn.cloud/1798811619_hd/1798811619_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.wine/
 #EXTHTTP:{"origin":"https://giovang.wine"}
 https://pzhgifbkllliv.vcdn.cloud/1798635280_hd/1798635280_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/en/7/72/Sultanlar_Ligi.png" group-title="Giờ Vàng TV",[18:00 02/01] Vakifbank Nữ vs Goztepe Nữ [ Sun ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.wine/
+#EXTHTTP:{"origin":"https://giovang.wine"}
+https://pzhgifbkllliv.vcdn.cloud/1798856782_hd/1798856782_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-y.png" group-title="Giờ Vàng TV",[18:30 02/01] Cagliari vs Genoa [ Ty ]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
 #EXTVLCOPT:http-referrer=https://giovang.wine/
@@ -129,3 +134,8 @@ https://pzhgifbkllliv.vcdn.cloud/1798785024_hd/1798785024_hd@720p.m3u8
 #EXTVLCOPT:http-referrer=https://giovang.wine/
 #EXTHTTP:{"origin":"https://giovang.wine"}
 https://pzhgifbkllliv.vcdn.cloud/1798785050_hd/1798785050_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/league/vdqg-bo-dao-nha.png" group-title="Giờ Vàng TV",[03:30 03/01] Sporting CP vs Santa Clara [ Ngong ]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+#EXTVLCOPT:http-referrer=https://giovang.wine/
+#EXTHTTP:{"origin":"https://giovang.wine"}
+https://pzhgifbkllliv.vcdn.cloud/1798785076_hd/1798785076_hd@720p.m3u8
